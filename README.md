@@ -18,6 +18,11 @@ Netlify deploys master to [adrianfaciu.dev](https://adrianfaciu.dev/) and the ne
 - `` `gist:<id>` `` embeds a GitHub gist. It is fetched at build time.
 - Images go in `public/posts`, referenced as `/posts/name.png`.
 
+## Theming
+
+- All colors are tokens in `src/styles/_tokens.scss`, each with its light and dark value: `--color-text: light-dark(#222, #e4e8ed)`. Use them as `var(--color-text)`, never a color directly.
+- The theme follows the OS setting, unless the reader picks one in the `ThemeSwitcher`. That is kept in `localStorage` and set as `data-theme` on `<html>`.
+
 ## Dependencies
 
 `package.json` overrides `css-what` and `domutils`, because Astro's `svgo` still pulls in versions with known vulnerabilities. Remove each override once `npm audit` is clean without it.

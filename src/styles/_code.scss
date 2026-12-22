@@ -1,0 +1,109 @@
+// Colors for code. The Prism theme and GitHub's gist stylesheet provide the rest
+// of the styling, the selectors here match theirs.
+
+code[class*='language-'],
+pre[class*='language-'] {
+  color: var(--color-code-text);
+
+  &::selection,
+  & ::selection {
+    background: var(--color-code-selection);
+  }
+}
+
+:not(pre) > code[class*='language-'],
+pre[class*='language-'] {
+  background-color: var(--color-code-bg);
+}
+
+.token {
+  &:is(.comment, .prolog, .doctype, .cdata) {
+    color: var(--color-code-comment);
+  }
+
+  &.punctuation {
+    color: var(--color-code-punctuation);
+  }
+
+  &:is(.property, .tag, .boolean, .number, .constant, .symbol, .deleted) {
+    color: var(--color-code-constant);
+  }
+
+  &:is(.selector, .attr-name, .string, .char, .builtin, .url, .inserted) {
+    color: var(--color-code-string);
+  }
+
+  &.entity {
+    color: var(--color-code-text);
+    background: none;
+  }
+
+  &:is(.atrule, .attr-value, .keyword) {
+    color: var(--color-code-keyword);
+  }
+
+  &:is(.function, .class-name) {
+    color: var(--color-code-function);
+  }
+
+  &:is(.regex, .important, .variable) {
+    color: var(--color-code-variable);
+  }
+}
+
+// Selectors are more specific than GitHub's, as its stylesheet order isn't guaranteed
+.gist .gist-file[data-color-mode] {
+  --bgColor-default: var(--color-gist-bg);
+  --fgColor-default: var(--color-gist-text);
+  --fgColor-muted: var(--color-gist-text-muted);
+
+  border-color: var(--color-gist-border);
+
+  .gist-data {
+    border-color: var(--color-gist-border);
+  }
+
+  .gist-meta {
+    background-color: var(--color-gist-meta-bg);
+
+    a {
+      color: var(--color-gist-text-muted);
+    }
+  }
+
+  .pl-c {
+    color: var(--color-gist-comment);
+  }
+
+  .pl-c1,
+  .pl-s .pl-v {
+    color: var(--color-gist-constant);
+  }
+
+  .pl-e,
+  .pl-en {
+    color: var(--color-gist-function);
+  }
+
+  .pl-smi,
+  .pl-s .pl-s1 {
+    color: var(--color-gist-text);
+  }
+
+  .pl-ent {
+    color: var(--color-gist-tag);
+  }
+
+  .pl-k {
+    color: var(--color-gist-keyword);
+  }
+
+  .pl-s,
+  .pl-pds {
+    color: var(--color-gist-string);
+  }
+
+  .pl-v {
+    color: var(--color-gist-variable);
+  }
+}

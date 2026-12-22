@@ -22,17 +22,17 @@ const { prevUrl, nextUrl } = Astro.props;
     justify-content: space-between;
 
     &__link {
-      color: $color-secondary;
+      color: var(--color-secondary);
       font-size: 26px;
       font-weight: bold;
 
       &:hover,
       &:focus {
-        color: $color-primary;
+        color: var(--color-primary);
       }
 
       &:not([href]) {
-        color: $color-gray-light;
+        color: var(--color-text-disabled);
       }
     }
   }

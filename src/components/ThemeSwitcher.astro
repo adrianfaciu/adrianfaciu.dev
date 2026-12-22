@@ -1,0 +1,130 @@
+---
+const themes = [
+  {
+    value: 'system',
+    label: 'System theme',
+    icon: 'M4 5h16v11H4zM9 20h6M12 16v4',
+  },
+  {
+    value: 'light',
+    label: 'Light theme',
+    icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  },
+  {
+    value: 'dark',
+    label: 'Dark theme',
+    icon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z',
+  },
+];
+---
+
+{/* Radio buttons, so keyboard and screen reader support comes from the browser */}
+<fieldset class="themes" id="theme-switcher">
+  <legend class="visually-hidden">Color theme</legend>
+  {
+    themes.map(({ value, label, icon }) => (
+      <label class="themes__option" title={label}>
+        <input
+          class="visually-hidden"
+          type="radio"
+          name="theme"
+          value={value}
+          checked={value === 'system'}
+          autocomplete="off"
+        />
+        <svg class="themes__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d={icon} />
+        </svg>
+        <span class="visually-hidden">{label}</span>
+      </label>
+    ))
+  }
+</fieldset>
+
+<script>
+  import { applyTheme, readTheme, saveTheme } from '../lib/theme';
+
+  const switcher = document.getElementById('theme-switcher')!;
+
+  const sync = () => {
+    const theme = readTheme();
+    applyTheme(theme);
+    switcher.querySelector<HTMLInputElement>(
+      `input[value="${theme}"]`
+    )!.checked = true;
+  };
+
+  sync();
+  // Changed in another tab, or on a later page before coming back to this one
+  window.addEventListener('storage', sync);
+  window.addEventListener('pageshow', (event) => event.persisted && sync());
+
+  switcher.addEventListener('change', (event) => {
+    const theme = (event.target as HTMLInputElement).value;
+    applyTheme(theme);
+    saveTheme(theme);
+  });
+</script>
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  .themes {
+    display: flex;
+    width: max-content;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--color-border);
+    border-radius: $button-border-radius;
+
+    // It can't do anything without JavaScript, the OS setting still applies
+    @media (scripting: none) {
+      display: none;
+    }
+
+    &__option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      color: var(--color-text-muted);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-text);
+      }
+
+      &:has(:checked) {
+        color: var(--color-on-solid);
+        background-color: var(--color-solid-bg);
+      }
+
+      &:has(:focus-visible) {
+        outline: 2px solid var(--color-text);
+        outline-offset: 2px;
+      }
+
+      // Backgrounds are dropped in high contrast mode
+      @media (forced-colors: active) {
+        &:has(:checked) {
+          forced-color-adjust: none;
+          color: HighlightText;
+          background-color: Highlight;
+        }
+      }
+    }
+
+    &__icon {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+</style>

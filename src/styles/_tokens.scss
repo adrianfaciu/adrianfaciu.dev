@@ -1,0 +1,68 @@
+// Color tokens: the only place where colors are defined.
+//
+// Each token is light-dark(<light value>, <dark value>). Which one is used
+// depends on `color-scheme`: the OS setting, unless the reader picked a theme,
+// which sets `data-theme` on <html> (see ThemeSwitcher.astro).
+//
+// Keep text at a contrast of at least 4.5:1 against the background it is on.
+:root {
+  color-scheme: light dark;
+
+  // Surfaces
+  --color-bg: light-dark(#fff, #161e27);
+  --color-border: light-dark(#e0e0e0, #3a4654);
+
+  // Text
+  --color-text: light-dark(#222, #e4e8ed);
+  --color-text-muted: light-dark(#757575, #a3aebb);
+  --color-text-disabled: light-dark(#a8a8a8, #667381);
+
+  // Accents
+  --color-primary: light-dark(#5d93ff, #82adff);
+  --color-secondary: light-dark(#f7a046, #f7a046);
+
+  // Controls with a solid fill
+  --color-solid-bg: light-dark(#161e27, #e4e8ed);
+  --color-on-solid: light-dark(#f0f3f6, #161e27);
+
+  // Code: Solarized, with brighter text in dark mode for contrast
+  --color-code-bg: light-dark(#fdf6e3, #0d2a35);
+  --color-code-selection: light-dark(#073642, #2b5563);
+  --color-code-text: light-dark(#657b83, #a9b8b9);
+  --color-code-comment: light-dark(#93a1a1, #8a9c9f);
+  --color-code-punctuation: light-dark(#586e75, #93a1a1);
+  --color-code-constant: light-dark(#268bd2, #5cb0ec);
+  --color-code-string: light-dark(#2aa198, #3fbdb3);
+  --color-code-keyword: light-dark(#859900, #a3b81f);
+  --color-code-function: light-dark(#b58900, #d5a72a);
+  --color-code-variable: light-dark(#cb4b16, #f08a5d);
+
+  // Embedded gists: GitHub's own colors
+  --color-gist-bg: light-dark(#fff, #0d1117);
+  --color-gist-meta-bg: light-dark(#f7f7f7, #161b22);
+  --color-gist-border: light-dark(#ddd, #3a4654);
+  --color-gist-text: light-dark(#1f2328, #e6edf3);
+  --color-gist-text-muted: light-dark(#586069, #9198a1);
+  --color-gist-comment: light-dark(#6a737d, #9198a1);
+  --color-gist-constant: light-dark(#005cc5, #79c0ff);
+  --color-gist-function: light-dark(#6f42c1, #d2a8ff);
+  --color-gist-tag: light-dark(#22863a, #7ee787);
+  --color-gist-keyword: light-dark(#d73a49, #ff7b72);
+  --color-gist-string: light-dark(#032f62, #a5d6ff);
+  --color-gist-variable: light-dark(#e36209, #ffa657);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+// Browsers don't print backgrounds, so light text would be unreadable
+@media print {
+  :root:root {
+    color-scheme: light;
+  }
+}

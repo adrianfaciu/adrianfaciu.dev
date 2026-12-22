@@ -1,9 +1,12 @@
 @use '.' as *;
+@use 'tokens';
+@use 'code';
 
 body {
   margin: 0;
   font-family: $font-family;
-  color: $color-base;
+  color: var(--color-text);
+  background-color: var(--color-bg);
   line-height: 1.625;
   font-size: $font-size;
   -webkit-text-size-adjust: 100%;
@@ -76,25 +79,36 @@ hr {
   margin-top: 52px;
   margin-bottom: 52px;
   border: 0;
-  color: $color-base;
+  color: var(--color-text);
   display: block;
   height: 26px;
   margin-right: auto;
   margin-left: auto;
   background-size: 100% 26px;
-  background-image: linear-gradient(to bottom, transparent 1px, transparent 11px, $color-base 11px, $color-base 15px, transparent 15px, transparent 26px);
+  background-image: linear-gradient(to bottom, transparent 1px, transparent 11px, var(--color-text) 11px, var(--color-text) 15px, transparent 15px, transparent 26px);
   width: 100px;
 }
 
 a {
-  color: $color-primary;
+  color: var(--color-primary);
   text-decoration: none;
 
   &:hover,
   &:focus,
   &:active {
-    color: $color-secondary;
+    color: var(--color-secondary);
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 b,
@@ -132,7 +146,7 @@ figure {
 figcaption {
   line-height: $leading * 0.75;
   margin-top: $leading * 0.25;
-  color: $color-base;
+  color: var(--color-text);
   font-size: $font-size-small;
   font-style: italic;
   margin-bottom: 0;
