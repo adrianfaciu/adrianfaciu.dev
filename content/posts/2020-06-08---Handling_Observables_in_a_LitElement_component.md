@@ -2,6 +2,7 @@
 title: 'Handling Observables in a LitElement component'
 date: '2020-08-06T20:46:37.121Z'
 draft: false
+outdated: true
 slug: '/posts/observables-litelement/'
 category: 'Web Components'
 tags:

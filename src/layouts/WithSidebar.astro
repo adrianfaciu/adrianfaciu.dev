@@ -9,12 +9,13 @@ interface Props {
   description?: string;
   /** Title shown on the page itself */
   heading?: string;
+  noindex?: boolean;
 }
 
-const { title, description, heading } = Astro.props;
+const { title, description, heading, noindex } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} noindex={noindex}>
   <div class="columns">
     <Sidebar />
     <main class="page" id="content">

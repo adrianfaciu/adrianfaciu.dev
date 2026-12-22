@@ -2,6 +2,7 @@
 title: "Creating a Mobile App for a Smart Light Bulb with NativeScript & Angular"
 date: "2016-10-06T23:46:37.121Z"
 draft: false
+outdated: true
 slug: "/posts/smart-light-bulb/"
 category: "NativeScript"
 tags:
@@ -15,7 +16,7 @@ Since one of the awesome things I got from AngularConnect was a Magic Blue smart
 
 [NativeScript ](http://www.nativescript.org)is an open source framework for building native mobile applications, using web technologies, and it works with the latest version of [Angular](https://angular.io/).
 
-![smart light bulb](/posts/nativescript-1.jpeg)
+![smart light bulb](/posts/nativescript-1.webp)
 
 I’ll go through setting up the environment, creating a new template application, a basic component and interacting with the light bulb.
 
@@ -65,7 +66,7 @@ You can start by creating a simple Angular component, with the accompanying temp
 
 The project structure should look similar to this:
 
-![sample project structure](/posts/nativescript-2.png)
+![sample project structure](/posts/nativescript-2.webp)
 
 Then create a class and add the component decorator:
 
@@ -85,7 +86,7 @@ The Angular binding syntax work here also, so you can add event handlers with *(
 
 With some basic styling (can be grabbed [from GitHub](https://github.com/adrianfaciu/NativeScriptLightBulb/tree/master/app/components/bulb-control)) the application should look like this:
 
-![screenshot from a real device](/posts/nativescript-3.png)
+![screenshot from a real device](/posts/nativescript-3.webp)
 
 ### Interacting with the light bulb
 
@@ -97,7 +98,7 @@ NativeScript-Bluetooth can be found on [GitHub](https://github.com/EddyVerbrugge
 
 Next, you can move on, to create some services to help interact with the bluetooth plugin. You can create one as a wrapper for the bluetooth plugin and one to hold the logic related to the light bulb.
 
-![solution opened in visual studio code](/posts/nativescript-4.png)
+![solution opened in visual studio code](/posts/nativescript-4.webp)
 
 A class to hold a bluetooth device properties might come in handy also.
 
@@ -147,7 +148,7 @@ Having this done, you can go back to the component and wire up the connect and u
 
 And voilà, you’re controlling the light color :)
 
-![screenshot of app running](/posts/nativescript-5.png)
+![screenshot of app running](/posts/nativescript-5.webp)
 
 ### Source code
 

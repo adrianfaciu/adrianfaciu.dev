@@ -2,6 +2,7 @@
 title: 'Custom Angular directives'
 date: '2019-07-19T23:46:37.121Z'
 draft: false
+outdated: true
 slug: '/posts/aggrid-angular-directives/'
 category: 'Angular'
 tags:

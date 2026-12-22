@@ -7,7 +7,7 @@ import { getPublishedPosts, groupPosts, tagUrl } from '../lib/posts';
 const groups = groupPosts(await getPublishedPosts(), (post) => post.data.tags);
 ---
 
-<WithSidebar title={`Tags - ${site.title}`} heading="Tags">
+<WithSidebar title={`Tags - ${site.title}`} description="All the tags used on the blog." heading="Tags">
   <ul>
     {
       groups.map(([name, posts]) => (

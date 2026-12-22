@@ -2,6 +2,7 @@
 title: "Barrel files: to use or not to use?"
 date: "2018-03-04T23:46:37.121Z"
 draft: false
+outdated: true
 slug: "/posts/barrel-files/"
 category: "TypeScript"
 tags:
@@ -11,7 +12,7 @@ tags:
 description: "How to use barrel files in our projects. Should you use them? If yes, how to organize code around them and where to place these files. Read on to find out more."
 ---
 
-![barrel files example code](/posts/barrel-files-cover.png)
+![barrel files example code](/posts/barrel-files-cover.webp)
 
 First of all, what are these **barrel files**? Using ES2015 modules, we have files from which we export one or more things. Barrel files are a way to **re-export** all or some of these from one, single, convenient place.
 
@@ -33,13 +34,13 @@ What I found to work is to have **one level of barrel files** throughout the app
 
 A good way to structure the application is to place files into folders based on features, and inside these folders create subfolders based on the type.
 
-![project folders structure example](/posts/barrel-1.png)
+![project folders structure example](/posts/barrel-1.webp)
 
 In the example above we have a core module, usually found inside [Angular applications](https://angular.io/guide/ngmodule#the-core-module). Inside we have folders for each Angular specific types along with an Angular module.
 
 Similar structure for a feature module:
 
-![project folders structure example](/posts/barrel-2.png)
+![project folders structure example](/posts/barrel-2.webp)
 
 Pretty much the same, with some more folders based on types.
 

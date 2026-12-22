@@ -1,5 +1,6 @@
 ---
 title: 'About'
+description: 'About Adrian Fâciu: front-end development, technical leadership and organizing the tim.js meetup.'
 ---
 
 My main areas of interest are **front-end development**, **agentic workflows** and **technical leadership**.

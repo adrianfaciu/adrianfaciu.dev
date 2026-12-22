@@ -2,6 +2,7 @@
 title: "Custom preloading strategy for Angular modules"
 date: "2017-11-30T23:46:37.121Z"
 draft: false
+outdated: true
 slug: "/posts/preloading-strategy/"
 category: "Angular"
 tags:
