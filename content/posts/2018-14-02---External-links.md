@@ -37,7 +37,7 @@ As an alternative to resolve we can also use the route guards for the same purpo
 
     canActivate: [externalUrlProvider]
 
-We have a fictional *url* property that we’re supposed to provide before activating this route with a value set to *externalUrlProvider, *we’ll have a look at this in a second. And last a component, in this case one for a not found page, but it can really be anything, it’s there only because we cannot declare a route without it.
+We have a fictional *url* property that we’re supposed to provide before activating this route with a value set to *externalUrlProvider*, we’ll have a look at this in a second. And last a component, in this case one for a not found page, but it can really be anything, it’s there only because we cannot declare a route without it.
 
 The value of url, external url provider, is an injection token, we’ll use it in the Providers array to define our functionality:
 
@@ -105,7 +105,7 @@ export class ExternalUrlDirective {
 
 We have a constructor where we get an instance of the element and one for the router.
 
-Then we listen for the click event and read the href property of the element passing it along to the navigate method of the router to actually perform the navigation. We also specify ‘***skipLocationChange***’ as *true *when navigating since we don’t want the user to actually see our intermediary route, we use it just to trigger any router specific logic we might have in our app like the deactivation guards.
+Then we listen for the click event and read the href property of the element passing it along to the navigate method of the router to actually perform the navigation. We also specify ‘***skipLocationChange***’ as *true* when navigating since we don’t want the user to actually see our intermediary route, we use it just to trigger any router specific logic we might have in our app like the deactivation guards.
 
 Lastly, since we handled the click ourselves we call the *preventDefault* method on the event.
 

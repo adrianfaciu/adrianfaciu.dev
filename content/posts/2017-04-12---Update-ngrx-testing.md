@@ -43,7 +43,7 @@ Another change is that the forRoot method now takes this map of reducers as an a
 
     const rootReducer = combineReducers(reducersMap, initialState);
 
-The second argument, *initialState, *is an object that we can create in our tests, when a state different than the default is needed.
+The second argument, *initialState*, is an object that we can create in our tests, when a state different than the default is needed.
 
 After we have all this, we can create the state as we did before:
 

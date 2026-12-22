@@ -73,7 +73,7 @@ Then create a class and add the component decorator:
 
 Beside the boilerplate code, there is one method that will eventually update the light bulb color, a method to connect to the light bulb, a set of properties that will be used to bind the color model (red, green, blue, warm white) and some minimum and maximum values for a color. I’ll create the template for this model shortly.
 
-NativeScript uses Angular, but it doesn’t work with a browser, so you won’t be able to use elements like *div *or *h1. *Instead NativeScript provides us a [custom made collection of elements](http://docs.nativescript.org/ui/components) that one can use, and each of these elements will be translated into a native Android or iOS UI component.
+NativeScript uses Angular, but it doesn’t work with a browser, so you won’t be able to use elements like *div* or *h1*. Instead NativeScript provides us a [custom made collection of elements](http://docs.nativescript.org/ui/components) that one can use, and each of these elements will be translated into a native Android or iOS UI component.
 
 Adding some basic controls for a simple UI, that can be used to control the color of the light bulb, is all that’s needed.
 
@@ -81,7 +81,7 @@ Adding some basic controls for a simple UI, that can be used to control the colo
 
 First you specify the stack layout, and then added two buttons, one for each of our actions, four sliders for the color model and a title so you know what the application does :)
 
-The Angular binding syntax work here also, so you can add event handlers with *(tap)=”updateLightBulb()”, *bind to element properties with *[minValue]=”minValue” *and use two way binding with [(ngModel)]=”blueValue”. [Angular documentation](https://angular.io/docs/ts/latest/guide/template-syntax.html) offers more insights about this if needed.
+The Angular binding syntax work here also, so you can add event handlers with *(tap)=”updateLightBulb()”*, bind to element properties with *[minValue]=”minValue”* and use two way binding with [(ngModel)]=”blueValue”. [Angular documentation](https://angular.io/docs/ts/latest/guide/template-syntax.html) offers more insights about this if needed.
 
 With some basic styling (can be grabbed [from GitHub](https://github.com/adrianfaciu/NativeScriptLightBulb/tree/master/app/components/bulb-control)) the application should look like this:
 
@@ -110,15 +110,15 @@ First thing that you need to do is handle the application permissions. For Andro
 
 The first two will allow to discover and connect to bluetooth devices, and the last one is needed to access the device location. This is needed for devices running Android 6, where you need the location permission in order to scan for nearby BLE enabled devices.
 
-Moreover, even if they are added, you need an extra step to request for permission at run time in order to be able to scan for devices. You can do this with *requestCoarseLocationPermission *method from the bluetooth plugin:
+Moreover, even if they are added, you need an extra step to request for permission at run time in order to be able to scan for devices. You can do this with *requestCoarseLocationPermission* method from the bluetooth plugin:
 
 `gist:5352ddb279295bd2d7b627bc2053acb6`
 
 You can call this method when the application initialises, to be sure we have the permission from that point on. For example in the OnInit hook of our light bulb component.
 
-Other methods like _write_, *connect *or *disconnect *from the bluetooth service are just wrappers around the ones from the bluetooth plugin so I could add callbacks with some log messages. You could have, just as easily, used directly methods from the plugin. As a bonus you get an abstraction, the application does not know directly of this plugin, and you could switch it with something else, or with my own implementation by changing only this service.
+Other methods like _write_, *connect* or *disconnect* from the bluetooth service are just wrappers around the ones from the bluetooth plugin so I could add callbacks with some log messages. You could have, just as easily, used directly methods from the plugin. As a bonus you get an abstraction, the application does not know directly of this plugin, and you could switch it with something else, or with my own implementation by changing only this service.
 
-The last interesting method here is *scan, *where you try to fetch all the devices available and store them:
+The last interesting method here is *scan*, where you try to fetch all the devices available and store them:
 
 `gist:89f3b2cf870782322202de4dab6336f6`
 
@@ -136,7 +136,7 @@ The second important part here is actually sending a message to the device. Noth
 
 `gist:14a2bcadbfdc8dc669801ecd66193f82`
 
-The message structure is composed from the device identifier and value to be written along with the service and characteristic ids of the device. This is device specific and is retrieved in the *connect *method*. *Each device can have multiple services with multiple characteristics. Each of them has a set of properties, and if _write_ is specified as true, it means you can write values to it.
+The message structure is composed from the device identifier and value to be written along with the service and characteristic ids of the device. This is device specific and is retrieved in the *connect* method. Each device can have multiple services with multiple characteristics. Each of them has a set of properties, and if _write_ is specified as true, it means you can write values to it.
 
 The data that you need to write to the light bulb is formed from the RGB colors, along with some (in this case) hard coded values that control other properties of the light bulb. The bluetooth plugin expects data in hexadecimal so we map all elements of the array to that and join them.
 
