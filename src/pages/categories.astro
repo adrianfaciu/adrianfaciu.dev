@@ -1,0 +1,22 @@
+---
+// Keep the layout first: styles are bundled in import order
+import WithSidebar from '../layouts/WithSidebar.astro';
+import { site } from '../config';
+import { getPublishedPosts, groupPosts, categoryUrl } from '../lib/posts';
+
+const groups = groupPosts(await getPublishedPosts(), (post) => [post.data.category]);
+---
+
+<WithSidebar title={`Categories - ${site.title}`} heading="Categories">
+  <ul>
+    {
+      groups.map(([name, posts]) => (
+        <li>
+          <a href={categoryUrl(name)}>
+            {name} ({posts.length})
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</WithSidebar>

@@ -1,7 +1,6 @@
 ---
 title: 'Creating a toast service with Angular CDK'
 date: '2018-11-21T23:46:37.121Z'
-template: 'post'
 draft: false
 slug: '/posts/angular-toast-service/'
 category: 'Angular'

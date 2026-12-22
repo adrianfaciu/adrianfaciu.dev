@@ -1,7 +1,6 @@
 ---
 title: "Using the Angular Router to navigate to external links"
 date: "2018-02-14T23:46:37.121Z"
-template: "post"
 draft: false
 slug: "/posts/angular-router-external-links/"
 category: "Angular"

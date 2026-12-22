@@ -1,6 +1,5 @@
 ---
 title: 'Contact'
-template: 'page'
 ---
 
 You can use the social links on the left to get in touch.

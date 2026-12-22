@@ -1,7 +1,6 @@
 ---
 title: 'Custom Angular directives'
 date: '2019-07-19T23:46:37.121Z'
-template: 'post'
 draft: false
 slug: '/posts/aggrid-angular-directives/'
 category: 'Angular'

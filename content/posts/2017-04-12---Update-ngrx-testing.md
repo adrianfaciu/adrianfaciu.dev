@@ -1,7 +1,6 @@
 ---
 title: "Update on testing NgRx Effects"
 date: "2017-12-04T23:46:37.121Z"
-template: "post"
 draft: false
 slug: "/posts/update-testing-ngrx/"
 category: "NgRx"

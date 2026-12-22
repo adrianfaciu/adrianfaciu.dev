@@ -1,0 +1,41 @@
+---
+interface Props {
+  text: string;
+  url: string;
+}
+
+const { text, url } = Astro.props;
+const linkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const bluesky = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${text} ${url}`)}`;
+---
+
+<div class="share">
+  <p>Share this blog post on</p>
+  <a
+    href={linkedIn}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on LinkedIn">LinkedIn</a
+  >
+  <p>or</p>
+  <a
+    href={bluesky}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on Bluesky">Bluesky</a
+  >
+</div>
+
+<style>
+  .share {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3rem;
+
+    p {
+      margin: 0;
+    }
+  }
+</style>

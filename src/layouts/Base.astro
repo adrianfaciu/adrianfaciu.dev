@@ -1,0 +1,48 @@
+---
+import 'modern-normalize/modern-normalize.css';
+import 'prismjs/themes/prism-solarizedlight.css';
+import '../styles/global.scss';
+import { site } from '../config';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = site.subtitle } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#F7A046" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={site.feedTitle}
+      href="/rss.xml"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="layout">
+      <slot />
+    </div>
+  </body>
+</html>
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  .layout {
+    max-width: $layout-width;
+    margin: 0 auto;
+  }
+</style>

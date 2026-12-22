@@ -1,7 +1,6 @@
 ---
 title: Create your own technical stack roadmap
 date: 2024-08-30T13:00:37.121Z
-template: post
 draft: true
 slug: /posts/tech-stack/
 category: Engineering
@@ -12,7 +11,7 @@ tags:
   - Documentation
 description: Add description here
 ---
-![Mind map of different technologies](assets/mind-map.png)
+![Mind map of different technologies](./assets/mind-map.png)
 ## What do we want to create
 
 I'm still not entirely sure what is the appropriate name for the result of this endeavor, but lacking a better term, I'll go with **Technology Stack Visualization**.

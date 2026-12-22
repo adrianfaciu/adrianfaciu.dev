@@ -1,6 +1,5 @@
 ---
 title: 'About'
-template: 'page'
 ---
 
 My main areas of interest are **front-end development** and **technical leadership**.

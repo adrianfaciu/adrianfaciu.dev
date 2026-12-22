@@ -1,7 +1,6 @@
 ---
 title: "Angular location service"
 date: "2017-09-19T23:46:37.121Z"
-template: "post"
 draft: false
 slug: "/posts/angular-location-service/"
 category: "Angular"

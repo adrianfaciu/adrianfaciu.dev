@@ -1,10 +1,6 @@
 node_modules/
-flow-typed/
-.cache/
-public/
-npm-debug.log
-.eslintcache
-.gatsby-context.js
+dist/
+.astro/
+.netlify/
 .idea
-gatsby-starter-lumen.iml
 .DS_Store

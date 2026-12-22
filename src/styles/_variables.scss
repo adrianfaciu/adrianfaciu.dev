@@ -1,0 +1,30 @@
+// Colors
+$color-base: #222;
+$color-primary: #5d93ff;
+$color-secondary: #f7a046;
+
+$color-white: #fff;
+$color-gray: #757575;
+$color-gray-light: #a8a8a8;
+$color-gray-border: #e0e0e0;
+$color-gray-bg: #e6e6e6;
+
+// Typography
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans,
+  Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+$font-size: 16px;
+$font-size-small: 14px;
+
+// Vertical rhythm: line heights and vertical margins are multiples of this
+$leading: 26px;
+
+// Buttons
+$button-height: 35px;
+$button-border-radius: 20px;
+
+// Layout
+$layout-width: 1070px;
+$post-width: 1200px;
+$post-text-width: 895px;
+$breakpoint-sm: 685px;
+$breakpoint-md: 960px;

@@ -1,7 +1,6 @@
 ---
 title: "Use absolute paths for module imports"
 date: "2017-11-04T23:46:37.121Z"
-template: "post"
 draft: false
 slug: "/posts/module-imports/"
 category: "TypeScript"

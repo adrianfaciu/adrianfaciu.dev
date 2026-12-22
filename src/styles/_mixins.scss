@@ -1,0 +1,13 @@
+@use 'variables' as *;
+
+@mixin breakpoint-sm {
+  @media screen and (min-width: $breakpoint-sm) {
+    @content;
+  }
+}
+
+@mixin breakpoint-md {
+  @media screen and (min-width: $breakpoint-md) {
+    @content;
+  }
+}
