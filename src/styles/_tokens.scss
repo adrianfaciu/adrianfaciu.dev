@@ -25,19 +25,19 @@
   --color-solid-bg: light-dark(#161e27, #e4e8ed);
   --color-on-solid: light-dark(#f0f3f6, #161e27);
 
-  // Code: Solarized, with brighter text in dark mode for contrast
+  // Code: Solarized, adjusted for contrast in both themes
   --color-code-bg: light-dark(#fdf6e3, #0d2a35);
-  --color-code-selection: light-dark(#073642, #2b5563);
-  --color-code-text: light-dark(#657b83, #a9b8b9);
-  --color-code-comment: light-dark(#93a1a1, #8a9c9f);
+  --color-code-selection: light-dark(#eee8d5, #2b5563);
+  --color-code-text: light-dark(#55686f, #a9b8b9);
+  --color-code-comment: light-dark(#637272, #8a9c9f);
   --color-code-punctuation: light-dark(#586e75, #93a1a1);
-  --color-code-constant: light-dark(#268bd2, #5cb0ec);
-  --color-code-string: light-dark(#2aa198, #3fbdb3);
-  --color-code-keyword: light-dark(#859900, #a3b81f);
-  --color-code-function: light-dark(#b58900, #d5a72a);
-  --color-code-variable: light-dark(#cb4b16, #f08a5d);
+  --color-code-constant: light-dark(#1f73ae, #5cb0ec);
+  --color-code-string: light-dark(#207a73, #3fbdb3);
+  --color-code-keyword: light-dark(#667500, #a3b81f);
+  --color-code-function: light-dark(#8b6900, #d5a72a);
+  --color-code-variable: light-dark(#bf4715, #f08a5d);
 
-  // Embedded gists: GitHub's own colors
+  // Embedded gists: based on GitHub's own colors
   --color-gist-bg: light-dark(#fff, #0d1117);
   --color-gist-meta-bg: light-dark(#f7f7f7, #161b22);
   --color-gist-border: light-dark(#ddd, #3a4654);
@@ -49,7 +49,7 @@
   --color-gist-tag: light-dark(#22863a, #7ee787);
   --color-gist-keyword: light-dark(#d73a49, #ff7b72);
   --color-gist-string: light-dark(#032f62, #a5d6ff);
-  --color-gist-variable: light-dark(#e36209, #ffa657);
+  --color-gist-variable: light-dark(#bf5208, #ffa657);
 }
 
 :root[data-theme='light'] {
