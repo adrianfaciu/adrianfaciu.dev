@@ -2,7 +2,6 @@
 title: 'Typed fake REST APIs'
 date: '2020-03-30T13:00:37.121Z'
 draft: false
-outdated: true
 slug: '/posts/Typed-fake-REST-APIs/'
 category: 'Programming'
 tags:

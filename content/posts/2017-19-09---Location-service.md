@@ -2,7 +2,6 @@
 title: "Angular location service"
 date: "2017-09-19T23:46:37.121Z"
 draft: false
-outdated: true
 slug: "/posts/angular-location-service/"
 category: "Angular"
 tags:
