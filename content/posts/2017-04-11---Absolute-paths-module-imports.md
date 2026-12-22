@@ -20,11 +20,11 @@ When importing modules they are usually separated in two:
 
 When doing the second the web is, unfortunately, full of examples that use relative paths to get the needed file:
 
-    import { foo } from ‘../bar’;
+    import { foo } from '../bar';
 
 Which is quite ok, but it goes quickly wrong when the file we need is several levels up or down. Then we get something like:
 
-    import { foo } from ‘../../../../bar’;
+    import { foo } from '../../../../bar';
 
 Which is hard to write/read and will break as soon as we move the file somewere else.
 
@@ -40,7 +40,7 @@ If you are using [_Angular CLI_](https://cli.angular.io) this will be already se
 
 Once this is done we can use a path starting from that base url, so most of our imports will be transformed to something like:
 
-    import { foo } from ‘app/bar’
+    import { foo } from 'app/bar'
 
 I would use this for almost all of the imports throughout an application. Those that import from the same folder might be left as they are though.
 
@@ -48,8 +48,8 @@ All our imports will be shorter to write, easy to understand and most important:
 
 With a few barrel files strategically placed we will have a very nice structure with imports that look like:
 
-    import { UserService } from ‘app/core/services’;
-    import { SearchComponent } from ‘app/shared/components’;
+    import { UserService } from 'app/core/services';
+    import { SearchComponent } from 'app/shared/components';
 
 If you want to go a bit further there is also a setting for creating path mappings, but as of now, most editors and IDEs have some issues with correctly resolving this and in my opinion it is a bit harder to understand what is happening.
 

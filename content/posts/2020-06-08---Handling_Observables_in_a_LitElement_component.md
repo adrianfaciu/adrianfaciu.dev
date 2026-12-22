@@ -249,7 +249,7 @@ interface Person {
 type K1 = keyof Person; // "name" | "age" | "location"
 ```
 
-We defined our method with a generic Key type parameter that extends from this sub type `Key` `extends` `keyof` `this`. In this way, we make sure we can pass in only properties that exist in our class.
+We defined our method with a generic Key type parameter that extends from this sub type `Key extends keyof this`. In this way, we make sure we can pass in only properties that exist in our class.
 
 Next, we can define the stream as an Observable, but we need a type for that. We have to use lookup types, to make sure that the type of the values emitted by the Observable is the same as the type of the property that will receive them:
 

@@ -72,7 +72,7 @@ Now we also have to use our new route when we want to navigate to an external ur
 
 We might also want a more generic way. Maybe attach to all the anchor elements that have a href pointing to an external resource.
 
-We can create a directive with a selector ‘*a[appExternalUrl]’* which means that it will work on all the anchor elements where we add the directive name as attribute.
+We can create a directive with a selector ‘*a[appExternalUrl]*’ which means that it will work on all the anchor elements where we add the directive name as attribute.
 
 Then we’ll read the value of href and use the router to navigate to it. The complete version looks something like this:
 
@@ -111,7 +111,7 @@ Lastly, since we handled the click ourselves we call the *preventDefault* method
 
 We can use our new directive wherever it’s needed:
 
-    <a [href]="[https://www.google.com/](https://www.google.com/)"
+    <a [href]="https://www.google.com/"
         appExternalUrl
     >Click Me</a>
 
