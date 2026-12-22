@@ -7,7 +7,7 @@ export async function GET() {
 
   return rss({
     title: site.feedTitle,
-    description: site.subtitle,
+    description: site.description,
     site: site.url,
     items: posts.map((post) => ({
       title: post.data.title,

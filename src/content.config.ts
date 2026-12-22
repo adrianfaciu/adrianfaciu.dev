@@ -9,6 +9,8 @@ const posts = defineCollection({
     date: z.coerce.date(),
     // Drafts are built and reachable by URL, but never listed or indexed
     draft: z.boolean().default(false),
+    // Shows a notice above the post
+    outdated: z.boolean().default(false),
     slug: z.string().regex(/^\/posts\/[^/]+\/$/),
     category: z.string(),
     tags: z.array(z.string()),

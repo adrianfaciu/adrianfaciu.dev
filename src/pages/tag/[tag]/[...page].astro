@@ -24,6 +24,7 @@ const pageNumber = page.currentPage > 1 ? ` - Page ${page.currentPage}` : '';
 
 <WithSidebar
   title={`All Posts tagged as "${name}"${pageNumber} - ${site.title}`}
+  description={`Posts about ${name} by ${site.author}.`}
   heading={name}
 >
   <Feed posts={page.data} />

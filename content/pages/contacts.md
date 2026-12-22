@@ -1,5 +1,6 @@
 ---
 title: 'Contact'
+description: 'How to get in touch with Adrian Fâciu.'
 ---
 
 You can use the social links on the left to get in touch.

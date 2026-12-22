@@ -16,7 +16,7 @@ const { page } = Astro.props;
 const title =
   page.currentPage > 1
     ? `Posts - Page ${page.currentPage} - ${site.title}`
-    : site.title;
+    : site.homeTitle;
 ---
 
 <WithSidebar title={title}>

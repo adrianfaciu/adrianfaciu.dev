@@ -1,5 +1,6 @@
 ---
 title: 'Talks'
+description: 'Talks, podcasts and workshops by Adrian Fâciu on front-end development and technical leadership.'
 ---
 
 Sometimes I present at smaller events, I've been invited to a few podcasts or hosted a few workshops:

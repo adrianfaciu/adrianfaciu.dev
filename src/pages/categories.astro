@@ -7,7 +7,7 @@ import { getPublishedPosts, groupPosts, categoryUrl } from '../lib/posts';
 const groups = groupPosts(await getPublishedPosts(), (post) => [post.data.category]);
 ---
 
-<WithSidebar title={`Categories - ${site.title}`} heading="Categories">
+<WithSidebar title={`Categories - ${site.title}`} description="All the categories used on the blog." heading="Categories">
   <ul>
     {
       groups.map(([name, posts]) => (

@@ -2,6 +2,7 @@
 title: "Update on testing NgRx Effects"
 date: "2017-12-04T23:46:37.121Z"
 draft: false
+outdated: true
 slug: "/posts/update-testing-ngrx/"
 category: "NgRx"
 tags:

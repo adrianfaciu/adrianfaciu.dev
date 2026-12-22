@@ -7,9 +7,23 @@ import { site } from '../config';
 interface Props {
   title: string;
   description?: string;
+  /** Title for social previews, when it differs from the browser tab */
+  socialTitle?: string;
+  type?: 'website' | 'article';
+  /** Set when the original was published on another site */
+  canonical?: string;
+  noindex?: boolean;
 }
 
-const { title, description = site.subtitle } = Astro.props;
+const {
+  title,
+  description = site.description,
+  socialTitle = title,
+  type = 'website',
+  canonical,
+  noindex = false,
+} = Astro.props;
+const url = site.url + Astro.url.pathname;
 ---
 
 <!doctype html>
@@ -19,6 +33,20 @@ const { title, description = site.subtitle } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonical ?? url} />
+      )
+    }
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={site.url + site.photo} />
+    <meta name="twitter:card" content="summary" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#F7A046" />
     {/* Runs before the first paint, so a picked theme doesn't flash. See lib/theme.ts */}

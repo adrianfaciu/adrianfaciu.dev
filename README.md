@@ -16,7 +16,8 @@ Netlify deploys master to [adrianfaciu.dev](https://adrianfaciu.dev/) and the ne
 - Posts are Markdown files in `content/posts`, other pages are in `content/pages`. The fields they need are defined in `src/content.config.ts`.
 - `draft: true` keeps a post out of all lists and search engines, but it can still be opened by its URL.
 - `` `gist:<id>` `` embeds a GitHub gist. It is fetched at build time.
-- Images go in `public/posts`, referenced as `/posts/name.png`.
+- `outdated: true` shows a notice that the post may be out of date.
+- Images go in `public/posts` as WebP, referenced as `/posts/name.webp`.
 
 ## Theming
 

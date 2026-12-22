@@ -2,6 +2,7 @@
 title: 'Creating a toast service with Angular CDK'
 date: '2018-11-21T23:46:37.121Z'
 draft: false
+outdated: true
 slug: '/posts/angular-toast-service/'
 category: 'Angular'
 tags:
@@ -12,7 +13,7 @@ tags:
 description: 'Angular Material is a great material UI design components library for your Angular applications. All the common parts needed to create components, things like layout, accessibility, common components like grid or tree have been isolated inside the CDK.'
 ---
 
-![person holding phone](https://images.unsplash.com/photo-1514464750060-00e6e34c8b8c?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1267&q=80)
+![person holding phone](/posts/toast-cover.webp)
 
 OK, not that kind of toast message, but something close 😃. Prepare yourself, this will be a long read, starting from scratch up to a full-blown, _almost,_ **production-ready** toast service.
 
@@ -472,6 +473,6 @@ Hope this helped and that you managed to read all the way to here 😉
 
 This is how our simple toast messages look and behave:
 
-![](/posts/toast-demo.gif)
+![](/posts/toast-demo.webp)
 
 You can see the **code** [on StackBlitz](https://stackblitz.com/edit/angular-toast-service).
