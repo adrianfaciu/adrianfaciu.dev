@@ -197,10 +197,6 @@ if (changes.appFocus && this.isBrowser) {
 
 We can use this, and our code will only work inside a browser, since we’re using a browser API. Or, as an alternative, we could extend [Renderer2](https://angular.io/api/core/Renderer2) and implement the focus method. Using this, we’ll be sure it works on any platform.
 
-This is a sample on how the directive will work:
-
-![](https://www.dropbox.com/s/jsnpuhd5dbmp6ne/Focus-Directive.gif?raw=1)
-
 You can see all the [code on StackBitz](https://stackblitz.com/edit/angular-focus-directive).
 
 # Custom structural directive
