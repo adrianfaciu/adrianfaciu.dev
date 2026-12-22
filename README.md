@@ -17,3 +17,7 @@ Netlify deploys master to [adrianfaciu.dev](https://adrianfaciu.dev/) and the ne
 - `draft: true` keeps a post out of all lists and search engines, but it can still be opened by its URL.
 - `` `gist:<id>` `` embeds a GitHub gist. It is fetched at build time.
 - Images go in `public/posts`, referenced as `/posts/name.png`.
+
+## Dependencies
+
+`package.json` overrides `css-what`, because Astro's `svgo` still asks for a version with known vulnerabilities. Remove the override once `npm audit` is clean without it.
