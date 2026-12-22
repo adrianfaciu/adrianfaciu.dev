@@ -149,7 +149,7 @@ tokens.set(ToastData, data);
 const injector = new PortalInjector(parentInjector, tokens);
 ```
 
-The first parameter of the portal injector constructor is a *parent injector, *and we can get an instance of it using dependency injection. This is used to retrieve any dependencies that we don’t add to the custom tokens and we use in the toast component.
+The first parameter of the portal injector constructor is a *parent injector*, and we can get an instance of it using dependency injection. This is used to retrieve any dependencies that we don’t add to the custom tokens and we use in the toast component.
 
 Then we can create our component portal with our injector attached:
 
@@ -273,7 +273,7 @@ Awesome! Let’s make some changes to correctly show toasts one beneath the othe
 
 ### Multiple toast messages
 
-Since we want to show the next toast relative to the last one that was shown, it will be useful to remember the last one created. So let’s create a private variable *lastToast *and store the reference to the last toast created.
+Since we want to show the next toast relative to the last one that was shown, it will be useful to remember the last one created. So let’s create a private variable *lastToast* and store the reference to the last toast created.
 
 And now that we have this reference we need to add another method on it that will allow us to get the position of the toast message on the screen:
 
@@ -374,7 +374,7 @@ If we ignore the imports, which are almost half of the code, the rest is not tha
 
 We have a toastAnimations object with a fadeToast property. We use the trigger method to specify the name of this animation and some metadata about it.
 
-Firstly, we specify the style that we want to have in the default state, mainly that we want opacity to be 1. Then we specify the two transitions that we care about. Basically, when the element will be shown which can be represented with the void => \*\* *expression. And, one when the state will change from *defaul*t to *closing. _Now we could have tried to use the reverse and express the transition as _ => void\* \*which is also perfectly valid. Although, it would not have helped us much since the element would have already been removed, so there would not be anything to animate.
+Firstly, we specify the style that we want to have in the default state, mainly that we want opacity to be 1. Then we specify the two transitions that we care about. Basically, when the element will be shown which can be represented with the _void => \*_ expression. And, one when the state will change from _default_ to _closing_. Now we could have tried to use the reverse and express the transition as _\* => void_ which is also perfectly valid. Although, it would not have helped us much since the element would have already been removed, so there would not be anything to animate.
 
 Inside the animate methods we specify the duration of the animation, but since we want to make this configurable we use something similar to interpolation to specify a value:
 
@@ -402,7 +402,7 @@ With this in place, we can update the template with the animation:
 
 `gist:94944322a83427de4af69dd6882d1de7`
 
-We have to use the trigger name that we defined for our animation, in our case *fadeAnimation *and bind an object to it, similar to property binding. Inside the object we specify two properties: the value that is bound to our component property that holds the animations state, and a params property where we specify configurable values that we use inside the animation.
+We have to use the trigger name that we defined for our animation, in our case *fadeAnimation* and bind an object to it, similar to property binding. Inside the object we specify two properties: the value that is bound to our component property that holds the animations state, and a params property where we specify configurable values that we use inside the animation.
 
 The only thing left to do is to update our code so that the fade out animation is also visible. Right now we just remove the element from the screen, we’ll have to manually update the state property for this.
 

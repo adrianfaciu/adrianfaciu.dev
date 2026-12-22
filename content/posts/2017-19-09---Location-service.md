@@ -21,17 +21,17 @@ Lets say we have a route that goes to an item details, something like: ‘**_ite
 
 When we create a new item we navigate to the last one and the browser address is set to _item/new_. After we add all the details when we send this to the API we get back the saved entity from the database, including the item id.
 
-Since the item was saved, we’re no longer in the new state, we’re in edit mode and we want to show this in the URL by changing **_new_** with **\*id **value\*.
+Since the item was saved, we’re no longer in the new state, we’re in edit mode and we want to show this in the URL by changing **_new_** with _id value_.
 
 We could reload the page, but this will most probably fetch again the item from the API. And this in the most simple scenario, in more complex ones we can have multiple effects that are triggered when the page is loaded and we want to avoid all that extra stuff.
 
 ### Solution
 
-Here comes to the rescue the location service. We can use the [\*\*go](https://angular.io/api/common/Location#go)\*\* method to update the address and to add it to the history, making sure that if we go to a different route and hit back button, we’ll end up with the item id in the address bar and not with new.
+Here comes to the rescue the location service. We can use the [**go**](https://angular.io/api/common/Location#go) method to update the address and to add it to the history, making sure that if we go to a different route and hit back button, we’ll end up with the item id in the address bar and not with new.
 
 Using the method is as simple as calling it with a string argument representing the new address:
 
-<iframe src="https://medium.com/media/3b3eebe276173e286938064496d6c8a1" frameborder=0></iframe>
+`gist:2969cc5d1ebf98255840ecce6087f748`
 
 ### Code
 

@@ -53,7 +53,7 @@ Normally we would just check to see if the route has the preload property set to
 
     return route.data && route.data.preload ? load() : of(null);
 
-This can be improved by creating a _loadRoute_ function that takes an argument, the delay property. If _delay is false_ we call the load function right away. If *delay is true *an observable that emits a value after an interval is created, with the timer method, and the result is flat mapped to calling the load method.
+This can be improved by creating a _loadRoute_ function that takes an argument, the delay property. If _delay is false_ we call the load function right away. If *delay is true* an observable that emits a value after an interval is created, with the timer method, and the result is flat mapped to calling the load method.
 
 The only thing left is to use this new strategy:
 
