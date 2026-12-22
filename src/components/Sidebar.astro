@@ -1,6 +1,7 @@
 ---
 import { menu, site } from '../config';
 import { contacts } from '../contacts';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 
 const { pathname } = Astro.url;
 const Name = pathname === '/' ? 'h1' : 'h2';
@@ -63,6 +64,8 @@ const Name = pathname === '/' ? 'h1' : 'h2';
         ))
       }
     </ul>
+
+    <ThemeSwitcher />
   </div>
 </div>
 
@@ -91,11 +94,11 @@ const Name = pathname === '/' ? 'h1' : 'h2';
 
     &__title-link,
     &__title-link:is(:hover, :focus) {
-      color: $color-base;
+      color: var(--color-text);
     }
 
     &__subtitle {
-      color: $color-gray;
+      color: var(--color-text-muted);
       line-height: $leading;
       margin-bottom: $leading;
     }
@@ -117,17 +120,17 @@ const Name = pathname === '/' ? 'h1' : 'h2';
 
     &__link {
       font-size: $font-size;
-      color: $color-base;
+      color: var(--color-text);
 
       &[aria-current] {
-        color: $color-base;
-        border-bottom: 1px solid $color-base;
+        color: var(--color-text);
+        border-bottom: 1px solid var(--color-text);
       }
 
       &:hover,
       &:focus {
-        color: $color-primary;
-        border-bottom: 1px solid $color-primary;
+        color: var(--color-primary);
+        border-bottom: 1px solid var(--color-primary);
       }
     }
   }
@@ -150,16 +153,16 @@ const Name = pathname === '/' ? 'h1' : 'h2';
       width: $button-height;
       line-height: $button-height;
       border-radius: 50%;
-      border: 1px solid $color-gray-bg;
+      border: 1px solid var(--color-border);
     }
 
     &__link {
       display: flex;
-      color: $color-base;
+      color: var(--color-text);
 
       &:hover,
       &:focus {
-        color: $color-primary;
+        color: var(--color-primary);
       }
     }
 
@@ -179,9 +182,9 @@ const Name = pathname === '/' ? 'h1' : 'h2';
       &::after {
         background: linear-gradient(
           to bottom,
-          $color-gray-border 0%,
-          $color-gray-border 48%,
-          $color-white 100%
+          var(--color-border) 0%,
+          var(--color-border) 48%,
+          var(--color-bg) 100%
         );
         position: absolute;
         content: '';

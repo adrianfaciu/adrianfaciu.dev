@@ -5,6 +5,7 @@ import { getCollection, render } from 'astro:content';
 import PostNavigation from '../../components/PostNavigation.astro';
 import ScrollToTop from '../../components/ScrollToTop.astro';
 import ShareTo from '../../components/ShareTo.astro';
+import ThemeSwitcher from '../../components/ThemeSwitcher.astro';
 import { site } from '../../config';
 import { formatDay, getPublishedPosts, readingTime } from '../../lib/posts';
 
@@ -51,7 +52,10 @@ const url = site.url + slug;
     }
   </Fragment>
 
-  <a class="home-button" href="/">All Articles</a>
+  <header class="toolbar">
+    <a class="home-button" href="/">All Articles</a>
+    <div class="theme"><ThemeSwitcher /></div>
+  </header>
 
   <article class="content">
     <h1 class="content__title">{title}</h1>
@@ -69,20 +73,24 @@ const url = site.url + slug;
 <style lang="scss">
   @use '../../styles' as *;
 
+  .toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: $leading;
+  }
+
   .home-button {
-    display: block;
-    max-width: max-content;
     height: $button-height;
     padding: 0 24px;
     line-height: $button-height;
-    color: $color-base;
-    border: 1px solid $color-gray-border;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
     border-radius: $button-border-radius;
-    margin: $leading auto 0;
 
     &:hover,
     &:focus {
-      color: $color-primary;
+      color: var(--color-primary);
     }
   }
 
@@ -133,11 +141,20 @@ const url = site.url + slug;
   }
 
   @include breakpoint-md {
+    .toolbar {
+      margin: 0;
+    }
+
     .home-button {
       position: fixed;
-      margin: 0;
       top: 30px;
       left: 30px;
+    }
+
+    .theme {
+      position: absolute;
+      top: 30px;
+      right: 30px;
     }
 
     .content {
