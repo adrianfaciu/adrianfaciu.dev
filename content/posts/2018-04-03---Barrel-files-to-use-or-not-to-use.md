@@ -2,7 +2,6 @@
 title: "Barrel files: to use or not to use?"
 date: "2018-03-04T23:46:37.121Z"
 draft: false
-outdated: true
 slug: "/posts/barrel-files/"
 category: "TypeScript"
 tags:
