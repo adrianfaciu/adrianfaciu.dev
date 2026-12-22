@@ -163,7 +163,7 @@ This adds a subtle problem. The value for our input becomes an empty string and 
 
 Lastly, we can see that we’re using the **nativeElement** property to focus. This might be tricky and is not something usually recommended. This will fail in an environment where the DOM is not available and some other custom rendering is used. One way to fix this, is to disable our functionality for such environments.
 
-One way to achieve this is by using the [isPlatformBrowser](http://isPlatformBrowser) function from angular common:
+One way to achieve this is by using the [isPlatformBrowser](https://angular.io/api/common/isPlatformBrowser) function from angular common:
 
 ```ts
 import { isPlatformBrowser } from '@angular/common';
@@ -276,8 +276,7 @@ This is syntactic sugar, it allows us to write less code. This will actually be 
   <p>
     Start editing to see some magic happen :)
   </p>
-  <ng-template></ng-template
-></ng-template>
+</ng-template>
 ```
 
 We can see that everything is wrapped inside an ng-template, and that our directive, which looks like a normal one now, was moved to this new element. Ng-template is an Angular element for displaying content. Similar to the [HTML template element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template), the content is not rendered right away. Angular will replace it with a debug comment and each directive can do something different with the HTML elements wrapped by this.

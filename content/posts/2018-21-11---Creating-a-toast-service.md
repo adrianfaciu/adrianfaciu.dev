@@ -450,7 +450,7 @@ If we don’t pass anything, we have the default value for the config. If we pas
 Once we have this in the providers, we can inject it in the toast service constructor and inside the toast component constructor so we can use the values:
 
 ```ts
-@Inject(TOAST_CONFIG_TOKEN) readonly *toastConfig*: ToastConfig
+@Inject(TOAST_CONFIG_TOKEN) readonly toastConfig: ToastConfig
 ```
 
 Then we can update the position methods to use the top and right properties from the config, and the animation inside the toast component template:

@@ -39,7 +39,7 @@ Inside a test we would want to trigger the increment action and make sure we alw
 
 `gist:654e2c09e2af551e420cca9d1e5943ca`
 
-Using jasmine-marbles library we can create observables using marble diagrams which generally helps a lot when reading the tests. So if we have an observable that emits two values we can describe it as: ‘ -a-b-|’.
+Using jasmine-marbles library we can create observables using marble diagrams which generally helps a lot when reading the tests. So if we have an observable that emits two values we can describe it as: `-a-b-|`.
 
 When using marble diagrams we represent them as a string using:
 

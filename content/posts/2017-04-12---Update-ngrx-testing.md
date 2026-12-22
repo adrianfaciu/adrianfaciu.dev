@@ -30,13 +30,9 @@ You can have a look at the [migration guide here](https://github.com/ngrx/platfo
 This means that now we have to compose the reducers object from all our feature modules. We have to create a reducers map that looks something like this:
 
     const reducersMap = {
-
         ...coreReducers,
-
         items: fromItems.Reducer,
-
         itemDetails: fromItemDetails.Reducer,
-
     };
 
 Another change is that the forRoot method now takes this map of reducers as an argument, it will call internally combineReducers method. So we need to create the root reducer by calling this ourselves:
@@ -66,7 +62,7 @@ By default, RxJs operators use the async scheduler internally, if no other is sp
 
     const testScheduler = getTestScheduler();
 
-    async.schedule = (*work*, *delay*, *state*) =>
+    async.schedule = (work, delay, state) =>
               testScheduler.schedule(work, delay, state);
 
 By running this in a _before_ block, we’ll make sure that our tests will still pass, and we can get rid of the code where we were patching individual operators.
@@ -76,8 +72,8 @@ By running this in a _before_ block, we’ll make sure that our tests will still
 A similar approach to how the tests are done inside the [sample app](https://github.com/ngrx/platform/tree/master/example-app) from NgRx repository is to add a scheduler to the effect constructor. Either mark it with the [optional](https://angular.io/api/core/Optional) decorator and if we don’t get anything we initialize it to the async scheduler or we can use a default value for it:
 
     export class AppTimeEffect {
-         constructor(private *actions$*: Actions,
-                     private *scheduler* = async,
+         constructor(private actions$: Actions,
+                     private scheduler = async,
           ) { }
     }
 
@@ -87,8 +83,8 @@ After we have it here we also need to pass it as argument to all the operators w
     fetchDataWithDebounce$ = this.actions$
        .ofType(actions.DATA_WITH_DEBOUNCE_FETCH)
        .debounceTime(100, this.scheduler)
-       *// Call API service or some other processing
-       *.map(() => ({ type: actions.DATA_WITH_DEBOUNCE_FETCH_SUCCESS }));
+       // Call API service or some other processing
+       .map(() => ({ type: actions.DATA_WITH_DEBOUNCE_FETCH_SUCCESS }));
 
 Once that is done, we can pass the test scheduler when we create an instance of the effect inside the tests:
 

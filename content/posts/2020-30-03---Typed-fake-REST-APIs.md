@@ -83,7 +83,7 @@ JSON Server has some great built-in features that you should be aware of. Among 
 
 If you make any POST, PUT, PATCH or DELETE requests your data will be affected. You need to be aware of this when testing.
 
-There are some built-in routes. For example, if you have a collection of items and each item has an id, you get individual access to each item without any other configuration. If the base path is `*/items*`, you can go to `*/items/123*`, and get the item that has an id equal to 123. This will greatly simplify your routing config. You also have built-in filter, pagination, and sort.
+There are some built-in routes. For example, if you have a collection of items and each item has an id, you get individual access to each item without any other configuration. If the base path is `/items`, you can go to `/items/123`, and get the item that has an id equal to 123. This will greatly simplify your routing config. You also have built-in filter, pagination, and sort.
 
 # Custom routes
 
@@ -97,7 +97,7 @@ To do that we can add a file named _routes.json_ to our project:
 }
 ```
 
-In this example we have a resource located at `*/foo/bar/baz*`, which should return the same data as `*/test*`. But we don’t want to create a deeply nested structure within our config object, so we use the routes file to redirect to test.
+In this example we have a resource located at `/foo/bar/baz`, which should return the same data as `/test`. But we don’t want to create a deeply nested structure within our config object, so we use the routes file to redirect to test.
 
 Also need to update the command used to start the server for this to work:
 
@@ -105,7 +105,7 @@ Also need to update the command used to start the server for this to work:
 "fake-api": "tsc && json-server dist/server.js --routes src/routes.json"
 ```
 
-Go to `*foo/bar/baz*` and notice we get the same result as for `*/test*`, but the URL will remain the same.
+Go to `/foo/bar/baz` and notice we get the same result as for `/test`, but the URL will remain the same.
 
 JSON Server is packed with features and offers way more. We’ve just scratched the surface a bit here. See the [official documentation](https://github.com/typicode/json-server) for more information about what you can do with it.
 
