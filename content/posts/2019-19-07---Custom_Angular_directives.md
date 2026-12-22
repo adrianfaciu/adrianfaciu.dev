@@ -100,7 +100,7 @@ Now to some more real-world examples. We’ll start with a simple attribute dire
 We start with the basics and create the directive class:
 
 ```ts
-@Directive({ selector: [appFocus] })
+@Directive({ selector: '[appFocus]' })
 export class AppFocus {}
 ```
 
@@ -119,7 +119,7 @@ constructor(private elementRef: ElementRef) {}
 Now we have access to the element and bring focus to it when needed. We can implement the [OnInit](https://angular.io/api/core/OnInit) lifecycle hook and focus the element there:
 
 ```ts
-@Directive({ selector: [appFocus] })
+@Directive({ selector: '[appFocus]' })
 export class AppFocus implements OnInit {
   constructor(private elementRef: ElementRef) {}
 
