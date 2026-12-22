@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # The Gatsby plugin is still enabled in the Netlify UI and fails without Gatsby.
+  # Remove this line once the plugin is removed there.
+  NETLIFY_SKIP_GATSBY_BUILD_PLUGIN = "true"
 
 [[redirects]]
   from = "/sharedarticles"
