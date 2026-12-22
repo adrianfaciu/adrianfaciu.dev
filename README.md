@@ -20,4 +20,4 @@ Netlify deploys master to [adrianfaciu.dev](https://adrianfaciu.dev/) and the ne
 
 ## Dependencies
 
-`package.json` overrides `css-what`, because Astro's `svgo` still asks for a version with known vulnerabilities. Remove the override once `npm audit` is clean without it.
+`package.json` overrides `css-what` and `domutils`, because Astro's `svgo` still pulls in versions with known vulnerabilities. Remove each override once `npm audit` is clean without it.
