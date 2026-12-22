@@ -1,7 +1,6 @@
 ---
 title: 'Typed fake REST APIs'
 date: '2020-03-30T13:00:37.121Z'
-template: 'post'
 draft: false
 slug: '/posts/Typed-fake-REST-APIs/'
 category: 'Programming'

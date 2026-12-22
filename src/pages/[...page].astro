@@ -1,0 +1,38 @@
+---
+// Keep the layout first: styles are bundled in import order
+import WithSidebar from '../layouts/WithSidebar.astro';
+import type { GetStaticPaths } from 'astro';
+import Feed from '../components/Feed.astro';
+import Pagination from '../components/Pagination.astro';
+import { site } from '../config';
+import { getPublishedPosts } from '../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate(await getPublishedPosts(), {
+    pageSize: site.postsPerPage,
+  })) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const title =
+  page.currentPage > 1
+    ? `Posts - Page ${page.currentPage} - ${site.title}`
+    : site.title;
+---
+
+<WithSidebar title={title}>
+  <Feed posts={page.data} />
+  {
+    page.lastPage > 1 && (
+      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+    )
+  }
+  <div class="rss"><a href="/rss.xml">RSS</a></div>
+</WithSidebar>
+
+<style>
+  .rss {
+    text-align: center;
+    position: relative;
+    top: 40px;
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+// Keep the layout first: styles are bundled in import order
+import WithSidebar from '../../../layouts/WithSidebar.astro';
+import type { GetStaticPaths } from 'astro';
+import Feed from '../../../components/Feed.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { site } from '../../../config';
+import { getPublishedPosts, groupPosts, toSlug } from '../../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const groups = groupPosts(await getPublishedPosts(), (post) => post.data.tags);
+  return groups.flatMap(([name, posts]) =>
+    paginate(posts, {
+      params: { tag: toSlug(name) },
+      props: { name },
+      pageSize: site.postsPerPage,
+    })
+  );
+}) satisfies GetStaticPaths;
+
+const { page, name } = Astro.props;
+const pageNumber = page.currentPage > 1 ? ` - Page ${page.currentPage}` : '';
+---
+
+<WithSidebar
+  title={`All Posts tagged as "${name}"${pageNumber} - ${site.title}`}
+  heading={name}
+>
+  <Feed posts={page.data} />
+  <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+</WithSidebar>

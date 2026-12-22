@@ -1,0 +1,9 @@
+---
+// Keep the layout first: styles are bundled in import order
+import WithSidebar from '../layouts/WithSidebar.astro';
+import { site } from '../config';
+---
+
+<WithSidebar title={`Not Found - ${site.title}`} heading="NOT FOUND">
+  <p>You just hit a route that doesn't exist... the sadness.</p>
+</WithSidebar>

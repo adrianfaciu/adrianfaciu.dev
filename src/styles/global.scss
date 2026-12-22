@@ -1,0 +1,179 @@
+@use '.' as *;
+
+body {
+  margin: 0;
+  font-family: $font-family;
+  color: $color-base;
+  line-height: 1.625;
+  font-size: $font-size;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-family;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: $font-size * 2.5;
+  line-height: $leading * 2;
+  margin-top: $leading * 4;
+  margin-bottom: $leading;
+}
+
+h2 {
+  font-size: $font-size * 1.6875;
+  line-height: $leading * 1.5;
+  margin-top: $leading * 2;
+  margin-bottom: $leading * 0.5;
+}
+
+h3 {
+  font-size: $font-size * 1.375;
+  line-height: $leading;
+  margin-top: $leading * 2;
+  margin-bottom: $leading * 0.5;
+}
+
+h4 {
+  font-size: $font-size * 1.2;
+  line-height: $leading;
+  margin-top: $leading * 1.5;
+  margin-bottom: $leading * 0.5;
+}
+
+h5 {
+  font-size: $font-size;
+  line-height: $leading;
+  margin-top: $leading * 2.5;
+  margin-bottom: $leading * 0.5;
+}
+
+h6 {
+  font-size: $font-size;
+  line-height: $leading;
+  margin-top: $leading * 2.5;
+  margin-bottom: $leading * 0.5;
+}
+
+img {
+  border: 0;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: inherit auto;
+}
+
+hr {
+  margin-top: 52px;
+  margin-bottom: 52px;
+  border: 0;
+  color: $color-base;
+  display: block;
+  height: 26px;
+  margin-right: auto;
+  margin-left: auto;
+  background-size: 100% 26px;
+  background-image: linear-gradient(to bottom, transparent 1px, transparent 11px, $color-base 11px, $color-base 15px, transparent 15px, transparent 26px);
+  width: 100px;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+
+  &:hover,
+  &:focus,
+  &:active {
+    color: $color-secondary;
+  }
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+ul {
+  list-style: square;
+  margin-bottom: $leading;
+
+  & li {
+    padding: 0 5px;
+    margin-bottom: 10px;
+  }
+}
+
+p {
+  line-height: $leading;
+  margin-bottom: $leading;
+}
+
+blockquote {
+  padding: 0;
+  font-style: italic;
+  text-align: center;
+}
+
+figure {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  line-height: $leading * 0.75;
+  margin-top: $leading * 0.25;
+  color: $color-base;
+  font-size: $font-size-small;
+  font-style: italic;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+:is(h1, h2, h3, h4, h5, h6):has(> .anchor) {
+  position: relative;
+}
+
+.anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-100%);
+  // Wins over the auto margins of the post body
+  margin-left: -30px !important;
+  padding-right: 14px;
+
+  svg {
+    visibility: hidden;
+  }
+
+  &:focus svg,
+  :is(h1, h2, h3, h4, h5, h6):hover > & svg {
+    visibility: visible;
+  }
+}
+
+@include breakpoint-sm {
+  figure.float-left,
+  figure.float-right {
+    max-width: 310px;
+    padding: 0 $leading;
+  }
+
+  .float-right {
+    float: right;
+  }
+
+  .float-left {
+    float: left;
+  }
+}

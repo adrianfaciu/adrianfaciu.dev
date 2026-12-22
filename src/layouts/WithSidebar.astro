@@ -1,0 +1,87 @@
+---
+// Keep the layout first: styles are bundled in import order
+import Base from './Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  /** Browser tab title */
+  title: string;
+  description?: string;
+  /** Title shown on the page itself */
+  heading?: string;
+}
+
+const { title, description, heading } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class="columns">
+    <Sidebar />
+    <main class="page" id="content">
+      <div class="page__inner">
+        {heading && <h1 class="page__title">{heading}</h1>}
+        <div class="page__body"><slot /></div>
+      </div>
+    </main>
+  </div>
+  {/* On small screens the sidebar is stacked on top, so start at the content */}
+  <script is:inline>
+    if (
+      !location.hash &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+    ) {
+      document.getElementById('content').scrollIntoView();
+    }
+  </script>
+</Base>
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  $gap: 30px;
+
+  .page {
+    min-width: 0;
+    margin-bottom: $leading * 2;
+
+    &__inner {
+      padding: 25px 20px;
+    }
+
+    &__title {
+      font-size: $font-size * 2.5;
+      font-weight: 600;
+      line-height: $leading * 2;
+      margin-top: 0;
+      margin-bottom: $leading * 1.45;
+    }
+
+    &__body {
+      font-size: $font-size;
+      line-height: $leading;
+      margin: 0 0 $leading;
+    }
+  }
+
+  @include breakpoint-sm {
+    .columns {
+      display: grid;
+      grid-template-columns: calc((100% + $gap) * 5 / 12 - $gap) 1fr;
+      column-gap: $gap;
+    }
+
+    .page__inner {
+      padding: 30px 20px;
+    }
+  }
+
+  @include breakpoint-md {
+    .columns {
+      grid-template-columns: calc((100% + $gap) / 3 - $gap) 1fr;
+    }
+
+    .page__inner {
+      padding: 40px 35px;
+    }
+  }
+</style>

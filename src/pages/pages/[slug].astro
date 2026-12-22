@@ -1,0 +1,23 @@
+---
+// Keep the layout first: styles are bundled in import order
+import WithSidebar from '../../layouts/WithSidebar.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../config';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { title, description } = page.data;
+const { Content } = await render(page);
+---
+
+<WithSidebar
+  title={`${title} - ${site.title}`}
+  description={description}
+  heading={title}
+>
+  <Content />
+</WithSidebar>

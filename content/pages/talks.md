@@ -1,6 +1,5 @@
 ---
 title: 'Talks'
-template: 'page'
 ---
 
 Sometimes I present at smaller events, I've been invited to a few podcasts or hosted a few workshops:

@@ -1,0 +1,92 @@
+---
+import type { Post } from '../lib/posts';
+
+interface Props {
+  previous?: Post;
+  next?: Post;
+}
+
+const { previous, next } = Astro.props;
+---
+
+{
+  (previous || next) && (
+    <nav class="navigation" aria-label="Posts">
+      <div class="navigation__inner">
+        {previous && (
+          <a class="navigation__item" href={previous.data.slug} rel="prev">
+            <span class="navigation__label">← Previous</span>
+            <span class="navigation__title">{previous.data.title}</span>
+          </a>
+        )}
+        {next && (
+          <a
+            class="navigation__item navigation__item--next"
+            href={next.data.slug}
+            rel="next"
+          >
+            <span class="navigation__label">Next →</span>
+            <span class="navigation__title">{next.data.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  .navigation {
+    max-width: $post-text-width;
+    margin: ($leading * 0.5) auto ($leading * 2);
+    padding: 0 15px;
+
+    &__inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid $color-gray-border;
+      padding-top: 20px;
+    }
+
+    &__item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      transition: opacity 0.2s ease;
+
+      &:hover,
+      &:focus {
+        opacity: 0.7;
+      }
+
+      &--next {
+        text-align: right;
+        align-items: flex-end;
+      }
+    }
+
+    &__label {
+      font-size: $font-size-small;
+      color: $color-gray;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    &__title {
+      color: $color-base;
+      font-weight: 500;
+      word-break: break-word;
+    }
+  }
+
+  @include breakpoint-md {
+    .navigation {
+      padding: 0;
+    }
+  }
+</style>

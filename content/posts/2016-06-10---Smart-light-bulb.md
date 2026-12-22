@@ -1,7 +1,6 @@
 ---
 title: "Creating a Mobile App for a Smart Light Bulb with NativeScript & Angular"
 date: "2016-10-06T23:46:37.121Z"
-template: "post"
 draft: false
 slug: "/posts/smart-light-bulb/"
 category: "NativeScript"
@@ -98,7 +97,7 @@ NativeScript-Bluetooth can be found on [GitHub](https://github.com/EddyVerbrugge
 
 Next, you can move on, to create some services to help interact with the bluetooth plugin. You can create one as a wrapper for the bluetooth plugin and one to hold the logic related to the light bulb.
 
-![solution opened in visual studio code](posts/nativescript-4.png)
+![solution opened in visual studio code](/posts/nativescript-4.png)
 
 A class to hold a bluetooth device properties might come in handy also.
 

@@ -1,0 +1,40 @@
+<button class="scroll" id="scroll-to-top" aria-label="Scroll to top" hidden>
+  <svg viewBox="0 0 448 512" height="19" width="19">
+    <path
+      fill="hsl(211, 20%, 95.3%)"
+      d="M201.4 137.4c12.5-12.5 32.8-12.5 45.3 0l160 160c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L224 205.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160z"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  const button = document.getElementById('scroll-to-top')!;
+  const toggle = () => (button.hidden = window.scrollY <= 300);
+
+  toggle();
+  window.addEventListener('scroll', toggle, { passive: true });
+  button.addEventListener('click', () =>
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  );
+</script>
+
+<style>
+  .scroll {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    cursor: pointer;
+    opacity: 0.5;
+    border-width: 1px;
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(22, 30, 39);
+
+    &:not([hidden]) {
+      display: flex;
+    }
+  }
+</style>

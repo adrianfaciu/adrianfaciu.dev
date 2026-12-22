@@ -1,0 +1,201 @@
+---
+import { menu, site } from '../config';
+import { contacts } from '../contacts';
+
+const { pathname } = Astro.url;
+const Name = pathname === '/' ? 'h1' : 'h2';
+---
+
+<div class="sidebar">
+  <div class="sidebar__inner">
+    <a href="/">
+      <img
+        class="author__photo"
+        src={site.photo}
+        width="75"
+        height="75"
+        alt={site.author}
+      />
+    </a>
+    <Name class="author__title">
+      <a class="author__title-link" href="/">{site.author}</a>
+    </Name>
+    <p class="author__subtitle">
+      Principal software engineer. Focused on front-end. Learning something new
+      each day. Building things at <a href="https://www.wevideo.com/">WeVideo</a
+      >.
+    </p>
+
+    <nav class="menu">
+      <ul class="menu__list">
+        {
+          menu.map(({ label, path }) => (
+            <li class="menu__item">
+              <a
+                class="menu__link"
+                href={path}
+                aria-current={path === pathname ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <ul class="contacts">
+      {
+        contacts.map(({ name, href, viewBox, path }) => (
+          <li class="contacts__item">
+            <a
+              class="contacts__link"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+            >
+              <svg class="contacts__icon" viewBox={viewBox}>
+                <path d={path} />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  .sidebar {
+    &__inner {
+      position: relative;
+      padding: 25px 20px 0;
+    }
+  }
+
+  .author {
+    &__photo {
+      display: inline-block;
+      border-radius: 50%;
+    }
+
+    &__title {
+      font-size: $font-size * 1.125;
+      font-weight: 600;
+      line-height: $leading * 1.125;
+      margin: ($leading * 0.5) 0;
+    }
+
+    &__title-link,
+    &__title-link:is(:hover, :focus) {
+      color: $color-base;
+    }
+
+    &__subtitle {
+      color: $color-gray;
+      line-height: $leading;
+      margin-bottom: $leading;
+    }
+  }
+
+  .menu {
+    margin-bottom: $leading;
+
+    &__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    &__item {
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    &__link {
+      font-size: $font-size;
+      color: $color-base;
+
+      &[aria-current] {
+        color: $color-base;
+        border-bottom: 1px solid $color-base;
+      }
+
+      &:hover,
+      &:focus {
+        color: $color-primary;
+        border-bottom: 1px solid $color-primary;
+      }
+    }
+  }
+
+  .contacts {
+    display: flex;
+    flex-flow: row wrap;
+    list-style: none;
+    padding: 0;
+    margin: 10px -3px $leading;
+    width: 140px;
+
+    &__item {
+      padding: 0;
+      margin: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: $button-height;
+      width: $button-height;
+      line-height: $button-height;
+      border-radius: 50%;
+      border: 1px solid $color-gray-bg;
+    }
+
+    &__link {
+      display: flex;
+      color: $color-base;
+
+      &:hover,
+      &:focus {
+        color: $color-primary;
+      }
+    }
+
+    &__icon {
+      width: 100%;
+      height: auto;
+      fill: currentColor;
+      margin: 0 0.2em;
+    }
+  }
+
+  @include breakpoint-sm {
+    .sidebar__inner {
+      padding: 30px 20px 0;
+
+      // Fading line between the sidebar and the content
+      &::after {
+        background: linear-gradient(
+          to bottom,
+          $color-gray-border 0%,
+          $color-gray-border 48%,
+          $color-white 100%
+        );
+        position: absolute;
+        content: '';
+        width: 1px;
+        height: 540px;
+        top: 30px;
+        right: -10px;
+      }
+    }
+  }
+
+  @include breakpoint-md {
+    .sidebar__inner {
+      padding: 40px;
+    }
+  }
+</style>

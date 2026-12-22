@@ -1,0 +1,166 @@
+---
+// Keep the layout first: styles are bundled in import order
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import PostNavigation from '../../components/PostNavigation.astro';
+import ScrollToTop from '../../components/ScrollToTop.astro';
+import ShareTo from '../../components/ShareTo.astro';
+import { site } from '../../config';
+import { formatDay, getPublishedPosts, readingTime } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const published = await getPublishedPosts();
+  const drafts = await getCollection('posts', ({ data }) => data.draft);
+
+  return [
+    ...published.map((post, i) => ({
+      params: { slug: post.data.slug.split('/')[2] },
+      props: { post, previous: published[i + 1], next: published[i - 1] },
+    })),
+    ...drafts.map((post) => ({
+      params: { slug: post.data.slug.split('/')[2] },
+      props: { post, previous: undefined, next: undefined },
+    })),
+  ];
+}
+
+const { post, previous, next } = Astro.props;
+const { title, date, description, slug, draft, canonical } = post.data;
+const { Content } = await render(post);
+const html = post.rendered?.html ?? '';
+const url = site.url + slug;
+---
+
+<Base title={`${title} - ${site.title}`} description={description}>
+  <Fragment slot="head">
+    {draft && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={site.url + site.photo} />
+    <meta name="twitter:card" content="summary" />
+    {
+      html.includes('class="gist"') && (
+        <link
+          rel="stylesheet"
+          href="https://github.githubassets.com/assets/gist-embed-f2e26e2257bd.css"
+        />
+      )
+    }
+  </Fragment>
+
+  <a class="home-button" href="/">All Articles</a>
+
+  <article class="content">
+    <h1 class="content__title">{title}</h1>
+    <p class="content__meta">
+      Published {formatDay(date)} - {readingTime(html)} min read
+    </p>
+    <div class="content__body"><Content /></div>
+  </article>
+
+  <ShareTo text={title} url={url} />
+  <PostNavigation previous={previous} next={next} />
+  <ScrollToTop />
+</Base>
+
+<style lang="scss">
+  @use '../../styles' as *;
+
+  .home-button {
+    display: block;
+    max-width: max-content;
+    height: $button-height;
+    padding: 0 24px;
+    line-height: $button-height;
+    color: $color-base;
+    border: 1px solid $color-gray-border;
+    border-radius: $button-border-radius;
+    margin: $leading auto 0;
+
+    &:hover,
+    &:focus {
+      color: $color-primary;
+    }
+  }
+
+  .content {
+    max-width: $post-width;
+    padding: 0 15px;
+    margin: 0 auto;
+
+    &__title {
+      font-size: $font-size * 2;
+      max-width: $post-text-width;
+      font-weight: 600;
+      text-align: center;
+      line-height: $leading * 1.65;
+      margin: $leading auto 0;
+    }
+
+    &__meta {
+      font-style: italic;
+      text-align: center;
+      // Padding, as margins would collapse into those of the title and body
+      margin: 0;
+      padding: 16px 0 $leading;
+    }
+
+    // The elements below come from Markdown
+    &__body {
+      & :global(a) {
+        text-decoration: underline;
+      }
+
+      & :global(*) {
+        max-width: $post-text-width;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      // The Prism theme resets these margins
+      & :global(pre) {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      & :global(img) {
+        max-width: 100%;
+      }
+    }
+  }
+
+  @include breakpoint-md {
+    .home-button {
+      position: fixed;
+      margin: 0;
+      top: 30px;
+      left: 30px;
+    }
+
+    .content {
+      padding: 0;
+
+      &__title {
+        font-size: $font-size * 3;
+        line-height: $leading * 2.25;
+        margin-top: $leading * 2.25;
+        margin-bottom: $leading * 1.5;
+      }
+
+      &__body {
+        font-size: $font-size * 1.125;
+        line-height: $leading * 1.125;
+        margin-bottom: $leading * 1.125;
+
+        & :global(p) {
+          font-size: $font-size * 1.125;
+          line-height: $leading * 1.125;
+          margin-bottom: $leading * 1.125;
+        }
+      }
+    }
+  }
+</style>

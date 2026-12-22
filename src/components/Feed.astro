@@ -1,0 +1,94 @@
+---
+import { categoryUrl, formatMonth, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div>
+  {
+    posts.map(({ data: { title, date, category, description, slug } }) => (
+      <article class="item">
+        <time class="item__time" datetime={date.toISOString()}>
+          {formatMonth(date)}
+        </time>
+        <a class="item__category" href={categoryUrl(category)}>{category}</a>
+        <h2 class="item__title">
+          <a class="item__title-link" href={slug}>{title}</a>
+        </h2>
+        <p class="item__description">{description}</p>
+        <a class="item__readmore" href={slug} aria-label={`Read ${title}`}>Read</a>
+      </article>
+    ))
+  }
+</div>
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  .item {
+    margin-bottom: $leading * 1.25;
+
+    &:last-child {
+      margin-bottom: $leading * 0.5;
+    }
+
+    &__time,
+    &__category {
+      font-size: $font-size-small;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    &__time {
+      color: $color-base;
+    }
+
+    &__category {
+      margin-left: 10px;
+      color: $color-secondary;
+
+      &:hover,
+      &:focus {
+        color: $color-primary;
+      }
+    }
+
+    &__title {
+      font-size: $font-size * 1.6875;
+      line-height: $leading * 1.5;
+      margin-top: 0;
+      margin-bottom: $leading * 0.5;
+    }
+
+    &__title-link {
+      color: $color-base;
+
+      &:hover,
+      &:focus {
+        color: $color-base;
+        border-bottom: 1px solid $color-base;
+      }
+    }
+
+    &__description {
+      font-size: $font-size;
+      line-height: $leading;
+      margin-bottom: $leading * 0.75;
+    }
+
+    &__readmore {
+      font-size: $font-size;
+      color: $color-primary;
+
+      &:hover,
+      &:focus {
+        color: $color-primary;
+        border-bottom: 1px solid $color-primary;
+      }
+    }
+  }
+</style>

@@ -1,7 +1,6 @@
 ---
 title: 'Exploring template literal types in TypeScript'
 date: '2022-01-25T13:00:37.121Z'
-template: 'post'
 draft: false
 slug: '/posts/template-literal-types/'
 category: 'TypeScript'
