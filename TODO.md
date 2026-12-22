@@ -25,3 +25,4 @@
 ## Images
 
 - [ ] Replace the broken Dropbox GIF in `aggrid-angular-directives`.
+- [ ] Self-host the six Medium screenshots in `testing-ngrx`, or turn them into code blocks. Medium blocks automated downloads.
