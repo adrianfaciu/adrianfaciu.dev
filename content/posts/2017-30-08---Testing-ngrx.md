@@ -55,11 +55,11 @@ The library has two useful methods hot/cold that allow us to create an observabl
 
 When we create an observable using hot/cold method, the second parameter that we can pass to the method is an object that maps values for each emitted item. In our case we only pass the action object that we want to handle:
 
-![](https://cdn-images-1.medium.com/max/2000/1*yTcOQhEC9oAWASV4q1LPng.png)
+![cold observable that emits an increment action](/posts/testing-ngrx-1.png)
 
 Another nice thing that jasmine-marbles adds is the **toBeObservable** matcher so we can directly compare our input with the expected result:
 
-![](https://cdn-images-1.medium.com/max/2000/1*fPgLaYIlFP6M1iu8IXSDJA.png)
+![comparing the effect with the expected observable using toBeObservable](/posts/testing-ngrx-2.png)
 
 This is the basic setup for testing a simple effect that we might use.
 
@@ -97,11 +97,11 @@ Notice that we’re creating two streams *numberStream* and *textStream* that re
 
 In order to test this effect we need to mock the store and make sure we select whatever data we want from it. If we would have only one stream we could have easily mocked the store and return whatever we want:
 
-![](https://cdn-images-1.medium.com/max/2000/1*cXyWqtGOn7UgEVOMxy2wpQ.png)
+![store mock with a select method that returns an observable of the data](/posts/testing-ngrx-3.png)
 
 But if we have multiple streams for which we use different selector it will be more tricky. One nice way to handle this is to actually initialize the state with the default value by calling the root reducer with an unknown ‘INIT’ action. Then we can call the selector on the state object and return the result in a stream:
 
-![](https://cdn-images-1.medium.com/max/2000/1*Dv6i_qweIkX8Tkoh4w1BlA.png)
+![store stub that runs selectors on the initial application state](/posts/testing-ngrx-4.png)
 
 The whole test looks like this:
 
@@ -117,7 +117,7 @@ We can see that we use _debounceTime_ operator to emit only the last value from 
 
 One dirty way to hack around this is to spy on the operator and make it do nothing:
 
-![](https://cdn-images-1.medium.com/max/2000/1*IW_oRloVJMwWd6G3WMtrsQ.png)
+![spy that makes debounceTime return the stream unchanged](/posts/testing-ngrx-5.png)
 
 Basically we just return the stream itself without anything applied to it, and then we can write the test as we would normally do, just make sure to spy on the observable operator before we create the effect:
 
@@ -129,7 +129,7 @@ While this approach works just fine, it makes you add some code in all the effec
 
 A different approach, using the same scheduler that you can fetch using *getTestScheduler* method, is to override all the required Observable operators to use it:
 
-![](https://cdn-images-1.medium.com/max/2000/1*xfCSAYrsuqnHP12P2mic5g.png)
+![spy that calls the original debounceTime with the test scheduler](/posts/testing-ngrx-6.png)
 
 A similar approach to what we used in the first try, here we just save the original operator and call it with our scheduler.
 
