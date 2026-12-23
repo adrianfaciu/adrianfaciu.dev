@@ -33,13 +33,13 @@ What I found to work is to have **one level of barrel files** throughout the app
 
 A good way to structure the application is to place files into folders based on features, and inside these folders create subfolders based on the type.
 
-![project folders structure example](/posts/barrel-1.webp)
+![core folder with components, directives, services and store subfolders, and a core.module.ts file](/posts/barrel-1.webp)
 
 In the example above we have a core module, usually found inside [Angular applications](https://angular.io/guide/ngmodule#the-core-module). Inside we have folders for each Angular specific types along with an Angular module.
 
 Similar structure for a feature module:
 
-![project folders structure example](/posts/barrel-2.webp)
+![documents folder with actions, components, effects, models, reducers, routing and services subfolders, and a documents.module.ts file](/posts/barrel-2.webp)
 
 Pretty much the same, with some more folders based on types.
 

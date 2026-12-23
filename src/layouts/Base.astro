@@ -69,6 +69,8 @@ const url = site.url + Astro.url.pathname;
     <slot name="head" />
   </head>
   <body>
+    {/* Every page has a <main id="content"> */}
+    <a class="skip-link" href="#content">Skip to content</a>
     <div class="layout">
       <slot />
     </div>
@@ -81,5 +83,25 @@ const url = site.url + Astro.url.pathname;
   .layout {
     max-width: $layout-width;
     margin: 0 auto;
+  }
+
+  // Off-screen until it gets keyboard focus
+  .skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+    padding: 8px 16px;
+    border-radius: $button-border-radius;
+    color: var(--color-on-solid);
+    background-color: var(--color-solid-bg);
+
+    &:not(:focus) {
+      transform: translateY(-200%);
+    }
+
+    &:is(:hover, :focus) {
+      color: var(--color-on-solid);
+    }
   }
 </style>

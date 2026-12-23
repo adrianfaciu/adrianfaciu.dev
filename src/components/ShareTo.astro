@@ -15,14 +15,14 @@ const bluesky = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${te
     href={linkedIn}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Share on LinkedIn">LinkedIn</a
+    aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a
   >
   <p>or</p>
   <a
     href={bluesky}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Share on Bluesky">Bluesky</a
+    aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a
   >
 </div>
 
@@ -36,6 +36,10 @@ const bluesky = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${te
 
     p {
       margin: 0;
+    }
+
+    a {
+      text-decoration: underline;
     }
   }
 </style>

@@ -76,25 +76,27 @@ const structuredData = {
     <div class="theme"><ThemeSwitcher /></div>
   </header>
 
-  <article class="content">
-    <h1 class="content__title">{title}</h1>
-    <p class="content__meta">
-      Published {formatDay(date)} - {readingTime(html)} min read
-    </p>
-    {
-      outdated && (
-        <p class="content__outdated">
-          This post is from {date.getUTCFullYear()}, so parts of it may be
-          outdated.
-        </p>
-      )
-    }
-    <div class="content__body"><Content /></div>
-  </article>
+  <main id="content" tabindex="-1">
+    <article class="content">
+      <h1 class="content__title">{title}</h1>
+      <p class="content__meta">
+        Published {formatDay(date)} - {readingTime(html)} min read
+      </p>
+      {
+        outdated && (
+          <p class="content__outdated">
+            This post is from {date.getUTCFullYear()}, so parts of it may be
+            outdated.
+          </p>
+        )
+      }
+      <div class="content__body"><Content /></div>
+    </article>
 
-  <ShareTo text={title} url={url} />
-  <PostNavigation previous={previous} next={next} />
-  <ScrollToTop />
+    <ShareTo text={title} url={url} />
+    <PostNavigation previous={previous} next={next} />
+    <ScrollToTop />
+  </main>
 </Base>
 
 <style lang="scss">
@@ -182,7 +184,7 @@ const structuredData = {
     }
 
     .home-button {
-      position: fixed;
+      position: absolute;
       top: 30px;
       left: 30px;
     }
@@ -214,6 +216,13 @@ const structuredData = {
           margin-bottom: $leading * 1.125;
         }
       }
+    }
+  }
+
+  // Stays in view while scrolling, if there is room for it next to the text
+  @include breakpoint-lg {
+    .home-button {
+      position: fixed;
     }
   }
 </style>

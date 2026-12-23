@@ -20,7 +20,7 @@ OK, not that kind of toast message, but something close 😃. Prepare yourself, 
 
 You can use the [CDK](https://material.angular.io/cdk/categories) to develop custom components. In this post, we will explore how to leverage this to create a toast service that can be used to show toast messages throughout your application.
 
-### Setup
+## Setup
 
 First, we need to add CDK as a dependency to our project:
 
@@ -36,7 +36,7 @@ npm install @angular/cdk
 
 Now we can use what we need from the CDK. We’ll mainly use the [Overlay package](https://material.angular.io/cdk/overlay/overview) that will allow us to open floating panels around the screen which is exactly what we need to show toast messages. Internally this package is using the [Portal package](https://material.angular.io/cdk/portal/overview) that allows us to render dynamic content throughout the application.
 
-### Toast component
+## Toast component
 
 We can start with the basic thing that we need, meaning a toast component:
 
@@ -52,7 +52,7 @@ Since we’re good citizens and we can think like we’re creating a library we 
 
 The only thing left to do with this module is add it in the imports array of our main application module.
 
-### Toast service
+## Toast service
 
 Now that we have a component and a module for our toast, we can start thinking about what we need next. From our application, we want to programmatically show toast messages whenever it’s needed. So the best option for this would be a toast service:
 
@@ -271,7 +271,7 @@ In the toast component, we implement the close method. When the user clicks the 
 
 Awesome! Let’s make some changes to correctly show toasts one beneath the other.
 
-### Multiple toast messages
+## Multiple toast messages
 
 Since we want to show the next toast relative to the last one that was shown, it will be useful to remember the last one created. So let’s create a private variable *lastToast* and store the reference to the last toast created.
 
@@ -329,7 +329,7 @@ const position = this.overlay
 
 Cool! All the toast messages show up nicely and in order. 👍
 
-### Dynamic content
+## Dynamic content
 
 For sure there will be some cases where a simple text message is not enough. Maybe we want to show an anchor tag or even a button, or something more complex in our toast. For this, we’ll add support for templates.
 
@@ -347,7 +347,7 @@ We have a container that we show only if we have a text property. If not, we jus
 
 And that’s it. Now we can also pass template references to our toast service.
 
-### Animations
+## Animations
 
 That’s all good and nice, but we can make our toast message even more awesome. How? By adding animations! 😃
 
@@ -427,7 +427,7 @@ Create the function that will take care of this:
 
 As a bonus, you could reset the time whenever the user moves the mouse on a toast message. 😉
 
-### Global configuration
+## Global configuration
 
 Maybe we want to configure the margin from the top/right where we show the toast message, or the fade in fade out animations time. We should do this in a simple and consistent way throughout our application.
 
@@ -472,6 +472,11 @@ Hope this helped and that you managed to read all the way to here 😉
 
 This is how our simple toast messages look and behave:
 
-![](/posts/toast-demo.webp)
+<details>
+<summary>Show the animated demo</summary>
+
+![clicking the show toast button adds messages below each other, which fade out after a few seconds](/posts/toast-demo.webp)
+
+</details>
 
 You can see the **code** [on StackBlitz](https://stackblitz.com/edit/angular-toast-service).

@@ -100,6 +100,16 @@ a {
   }
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+// Only focused by the skip link and the scroll to top button
+main:focus {
+  outline: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -173,26 +183,37 @@ figcaption {
   text-align: center;
 }
 
-:is(h1, h2, h3, h4, h5, h6):has(> .anchor) {
+// A heading and its link, see rehype-anchors.mjs
+.heading {
   position: relative;
+  // Room for the link, there is no space next to the text on small screens
+  padding-right: 24px;
 }
 
 .anchor {
   position: absolute;
   top: 0;
-  left: 0;
-  transform: translateX(-100%);
-  // Wins over the auto margins of the post body
-  margin-left: -30px !important;
-  padding-right: 14px;
+  right: 0;
 
   svg {
     visibility: hidden;
   }
 
   &:focus svg,
-  :is(h1, h2, h3, h4, h5, h6):hover > & svg {
+  .heading:hover > & svg {
     visibility: visible;
+  }
+}
+
+@include breakpoint-md {
+  .heading {
+    padding-right: 0;
+  }
+
+  .anchor {
+    right: 100%;
+    // Wins over the auto margins of the post body
+    margin-right: 30px !important;
   }
 }
 

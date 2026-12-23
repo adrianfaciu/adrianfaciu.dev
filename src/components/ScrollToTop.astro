@@ -1,5 +1,5 @@
 <button class="scroll" id="scroll-to-top" aria-label="Scroll to top" hidden>
-  <svg viewBox="0 0 448 512" height="19" width="19">
+  <svg viewBox="0 0 448 512" height="19" width="19" aria-hidden="true">
     <path
       fill="var(--color-on-solid)"
       d="M201.4 137.4c12.5-12.5 32.8-12.5 45.3 0l160 160c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L224 205.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160z"
@@ -13,9 +13,14 @@
 
   toggle();
   window.addEventListener('scroll', toggle, { passive: true });
-  button.addEventListener('click', () =>
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  );
+  button.addEventListener('click', () => {
+    const { matches: reduceMotion } = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    // The button gets hidden at the top, which would drop the keyboard focus
+    document.getElementById('content')!.focus({ preventScroll: true });
+  });
 </script>
 
 <style>
@@ -35,6 +40,10 @@
 
     &:not([hidden]) {
       display: flex;
+    }
+
+    &:is(:hover, :focus-visible) {
+      opacity: 1;
     }
   }
 </style>

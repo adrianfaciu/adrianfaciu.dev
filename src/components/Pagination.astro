@@ -7,11 +7,26 @@ interface Props {
 const { prevUrl, nextUrl } = Astro.props;
 ---
 
-{/* A link without href is a disabled one */}
-<nav class="pagination" aria-label="Pagination">
-  <a class="pagination__link" rel="prev" href={prevUrl}>← PREV</a>
-  <a class="pagination__link" rel="next" href={nextUrl}>→ NEXT</a>
-</nav>
+{
+  (prevUrl || nextUrl) && (
+    <nav class="pagination" aria-label="Pagination">
+      {prevUrl && (
+        <a class="pagination__link" rel="prev" href={prevUrl}>
+          ← PREV
+        </a>
+      )}
+      {nextUrl && (
+        <a
+          class="pagination__link pagination__link--next"
+          rel="next"
+          href={nextUrl}
+        >
+          → NEXT
+        </a>
+      )}
+    </nav>
+  )
+}
 
 <style lang="scss">
   @use '../styles' as *;
@@ -19,7 +34,6 @@ const { prevUrl, nextUrl } = Astro.props;
   .pagination {
     margin-top: $leading * 2;
     display: flex;
-    justify-content: space-between;
 
     &__link {
       color: var(--color-secondary);
@@ -31,8 +45,9 @@ const { prevUrl, nextUrl } = Astro.props;
         color: var(--color-primary);
       }
 
-      &:not([href]) {
-        color: var(--color-text-disabled);
+      // Stays on the right when it is the only link
+      &--next {
+        margin-left: auto;
       }
     }
   }

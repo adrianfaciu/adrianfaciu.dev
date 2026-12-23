@@ -11,3 +11,9 @@
     @content;
   }
 }
+
+@mixin breakpoint-lg {
+  @media screen and (min-width: $breakpoint-lg) {
+    @content;
+  }
+}

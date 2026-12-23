@@ -19,7 +19,7 @@ In this post we’re going to have a look at using [JSON Server](https://github.
 Basic knowledge of [TypeScript](https://www.typescriptlang.org/) and [npm](https://www.npmjs.com/) is required to follow along.
 Out of habit and personal preference, I’ll use [yarn](https://yarnpkg.com/) instead of npm for all the examples.
 
-# Setup
+## Setup
 
 We’re going to assume you already have a TypeScript project where you want to add and use the fake API. If you do, skip to the next section. If not, and you want to follow along with the code, let’s create a simple project:
 
@@ -39,7 +39,7 @@ yarn tsc --init
 
 The only thing we want to change in the config file is the _outDir_ property, we can set it to _dist._ By default, TypeScript will place the output in the same place as the input files. We want things to be a bit cleaner, hence using an output folder.
 
-# JSON Server
+## JSON Server
 
 Let’s get started and create our fake API. First, install JSON Server:
 
@@ -77,7 +77,7 @@ tsc --project ./mock-server/tsconfig.mock-server.json
 
 This will allow you to set some project-specific settings, like a different output folder.
 
-# Built-in features
+## Built-in features
 
 JSON Server has some great built-in features that you should be aware of. Among them, two are quite important in our case.
 
@@ -85,7 +85,7 @@ If you make any POST, PUT, PATCH or DELETE requests your data will be affected. 
 
 There are some built-in routes. For example, if you have a collection of items and each item has an id, you get individual access to each item without any other configuration. If the base path is `/items`, you can go to `/items/123`, and get the item that has an id equal to 123. This will greatly simplify your routing config. You also have built-in filter, pagination, and sort.
 
-# Custom routes
+## Custom routes
 
 Sometimes we might want to use some custom routes. Maybe we want to simplify what a route looks like or redirect to the same data without changing the file we use to generate out API from.
 
@@ -109,7 +109,7 @@ Go to `/foo/bar/baz` and notice we get the same result as for `/test`, but the U
 
 JSON Server is packed with features and offers way more. We’ve just scratched the surface a bit here. See the [official documentation](https://github.com/typicode/json-server) for more information about what you can do with it.
 
-# Typed data
+## Typed data
 
 All good and nice, but so far we did not take advantage of TypeScript almost at all. Let’s assume we have an _Item_ interface that looks like this:
 
@@ -161,7 +161,7 @@ export = () => ({
 
 Since we have all the fake data inside a folder within TypeScript files, we can use this for more purposes. Like unit or integration tests and reference the same files from all our projects where this test data is required.
 
-# Fake data
+## Fake data
 
 When creating fake test data, we can write it manually or do a request to a real API and get some data back. But we might want to use some random fake data to test our application. For this, we’re going to use faker.js.
 
@@ -220,7 +220,7 @@ export const items: { count: number; values: Item[] } = {
 
 Without much hassle, we managed to generate fake data for our API.
 
-# Paths issue
+## Paths issue
 
 I’m a big fan of using absolute paths in a TypeScript project. This allows us to replace imports like:
 
@@ -258,7 +258,7 @@ tsConfigPaths.register({
 
 Here we load the main config file for the workspace and register the tsconfig-paths package using the paths configured from that one. In our sample project we don’t have this setup, so we don’t add this now.
 
-# Read-only data
+## Read-only data
 
 As discussed above, one of the features of JSON server is that it saves any operations we make on our API. So if we make a POST/PUT request the values will be updated.
 
@@ -282,6 +282,6 @@ For any request that is not a GET return a 200 OK status and don’t do anything
 "fake-api": "tsc && json-server dist/server.js --routes src/routes.json --middlewares dist/readonly-middleware.js"
 ```
 
-# End
+## End
 
 Hopefully, you’ve found this useful, and you’ll be able to use it in your projects. The code can be found on [GitHub](https://github.com/adrianfaciu/typed-fake-api). In a future post we’ll experiment with using [JSON Schema Faker](https://github.com/json-schema-faker/json-schema-faker) to achieve a similar result. Keep hacking!
