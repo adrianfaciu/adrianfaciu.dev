@@ -266,7 +266,7 @@ type P1 = Person['name']; // string
 Using lookup types, we can take the defined type of our property, and make an Observable of that specific type.
 
 Now our method is type-safe and it prevents us from making mistakes when using it.
-You can read more about keyof and lookup types [here](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html).
+You can read more about [keyof and lookup types](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html).
 
 ## Unsubscribe
 

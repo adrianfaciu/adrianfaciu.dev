@@ -19,5 +19,12 @@ const { Content } = await render(page);
   description={description}
   heading={title}
 >
-  <Content />
+  <div class="text"><Content /></div>
 </WithSidebar>
+
+<style>
+  /* The links come from Markdown */
+  .text :global(a) {
+    text-decoration: underline;
+  }
+</style>

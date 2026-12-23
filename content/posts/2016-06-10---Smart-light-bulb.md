@@ -20,7 +20,7 @@ Since one of the awesome things I got from AngularConnect was a Magic Blue smart
 
 I’ll go through setting up the environment, creating a new template application, a basic component and interacting with the light bulb.
 
-### Environment
+## Environment
 
 First you need to setup everything, before we actually get to write any code. You start with Node.js, which if you don’t have already you can go to [nodejs.org](https://nodejs.org/) and grab it.
 
@@ -36,7 +36,7 @@ Finally you can check that everything works using the NativeScript CLI doctor:
 
 If you run into trouble or want more information about the setup, the [official docs](http://docs.nativescript.org/start/quick-setup) are quite helpful.
 
-### New application
+## New application
 
 Creating a new application is easy enough, with the help of NativeScript CLI. Create a new application template with:
 
@@ -60,7 +60,7 @@ Or, if you want to have a live sync kind of flow:
 
 This will watch all the files in the solution, build and redeploy the application on each change. Similar to modern web development workflows.
 
-### Creating the first component
+## Creating the first component
 
 You can start by creating a simple Angular component, with the accompanying template and style files. For a better project structure add all of them into a _components/bulb-control_ folder.
 
@@ -88,7 +88,7 @@ With some basic styling (can be grabbed [from GitHub](https://github.com/adrianf
 
 ![screenshot from a real device](/posts/nativescript-3.webp)
 
-### Interacting with the light bulb
+## Interacting with the light bulb
 
 Even though NativeScript offers the option to [access all native APIs directly](http://docs.nativescript.org/angular/tutorial/ng-chapter-6) from TypeScript, which is pretty neat, I’ll use a ready made plugin that will interact with bluetooth connectivity.
 
@@ -126,7 +126,7 @@ The last interesting method here is *scan*, where you try to fetch all the devic
 
 You’ll use the devices list further on when you’ll try to figure out which one is a smart light bulb.
 
-### Hooking up the UI and the light bulb
+## Hooking up the UI and the light bulb
 
 Use the light bulb command service to interact with the device from the UI components. There will be two essential methods in here, one to figure out which of the devices is magic blue and one to write a message to the light bulb in order to change its color.
 
@@ -150,6 +150,6 @@ And voilà, you’re controlling the light color :)
 
 ![screenshot of app running](/posts/nativescript-5.webp)
 
-### Source code
+## Source code
 
 The [complete source code](https://github.com/adrianfaciu/NativeScriptLightBulb) can be found in [this GitHub repository](https://github.com/adrianfaciu/NativeScriptLightBulb). It contains a full working solution and some small updates beside what was described above. Have fun coding!

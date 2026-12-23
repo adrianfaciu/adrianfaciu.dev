@@ -14,13 +14,13 @@ canonical: 'https://blog.ag-grid.com/custom-angular-directives/'
 
 This is a post written for [AgGrid](https://www.ag-grid.com/), you can see the [original here.](https://blog.ag-grid.com/custom-angular-directives/)
 
-# Intro
+## Intro
 
 In this post, we are going to talk about one of the most important building blocks of an [Angular](https://angular.io/) application. As we know, an application is like a tree of components. And these components are actually directives with a template.
 
 We’ll focus on Angular directives, both attribute and structural. And we’ll talk a bit about components. What they are and how can we create custom ones. Some basic knowledge of [Angular](https://angular.io/) and [TypeScript](https://www.typescriptlang.org/) is required to follow along.
 
-# Overview
+## Overview
 
 Directives allow us to extend or manipulate the DOM. Angular components, which as we said, are directives with a template, allow us to extend the DOM by creating custom components along with the native ones like _button_ or _div_. We know they are similar to directives because internally they use the directive API.
 
@@ -48,7 +48,7 @@ As for attribute directives, [NgClass](https://angular.io/api/common/NgClass) is
 
 To declare a directive, we must use the [@Directive](https://angular.io/api/core/Directive) decorator. This will mark that specific class as an Angular directive.
 
-# Selectors
+## Selectors
 
 The minimum thing we need to pass to the Directive decorator is the [selector](https://angular.io/api/core/Directive#selector) property:
 
@@ -65,7 +65,7 @@ Playing around with this we could select all elements of a specific type, an ele
 
 For most cases, a selector for a specific attribute is what we need, but we can also get pretty wild with them.
 
-# Export
+## Export
 
 Another important property for a directive is [exportAs](https://angular.io/api/core/Directive#exportAs). This defines a name that can be used to fetch an instance of our directive in our template.
 For example in our custom directive:
@@ -93,7 +93,7 @@ This comes in handy when we want to show certain values of the directive, call m
 
 There are a few other properties that we can set for a directive, the above two being just some examples. You can see all of them in the very good [Angular documentation](https://angular.io/api/core/Directive).
 
-# Custom attribute directive
+## Custom attribute directive
 
 Now to some more real-world examples. We’ll start with a simple attribute directive that will set the focus to an element whenever it’s displayed on the screen.
 
@@ -199,7 +199,7 @@ We can use this, and our code will only work inside a browser, since we’re usi
 
 You can see all the [code on StackBitz](https://stackblitz.com/edit/angular-focus-directive).
 
-# Custom structural directive
+## Custom structural directive
 
 Now, to a more complex example, we can have a look at how we could implement a clone of the [NgIf](https://angular.io/api/common/NgIf) directive. This will demonstrate how to create a directive that changes the DOM by adding or removing an element.
 
@@ -302,7 +302,7 @@ All the code is available on [StackBlitz](https://stackblitz.com/edit/angular-ng
 
 A nice caveat here is that if you forget to use the \* notation to mark the directive as structural, things will not work. You can quickly sort this our from the error message. If you get one saying that it cannot inject a TemplateRef, this is what it’s trying to say. There is no ng-template, so no template to get a reference to.
 
-# Combining both types
+## Combining both types
 
 Now, we’ve seen these two types of directives, we can also use a directive to programmatically add components to our application. For example, we can have an icon component and we want to create a directive that will show or hide it when the element is hovered.
 
@@ -397,6 +397,6 @@ One important thing to remember here, is that the icon element, will be a siblin
 
 As with the other examples, all the code is [available on StackBlitz](https://stackblitz.com/edit/angular-app-icon).
 
-# Conclusion
+## Conclusion
 
 Directives are the building blocks of Angular. Hopefully, now you have a better understanding of what they are and how they work. Let me know what you think and what other interesting ways of using directives you’ve found.

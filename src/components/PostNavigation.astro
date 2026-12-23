@@ -56,11 +56,9 @@ const { previous, next } = Astro.props;
       gap: 8px;
       flex: 1;
       min-width: 0;
-      transition: opacity 0.2s ease;
 
-      &:hover,
-      &:focus {
-        opacity: 0.7;
+      &:is(:hover, :focus) .navigation__title {
+        color: var(--color-primary);
       }
 
       &--next {

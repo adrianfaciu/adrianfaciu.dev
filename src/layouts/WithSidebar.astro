@@ -17,8 +17,8 @@ const { title, description, heading, noindex } = Astro.props;
 
 <Base title={title} description={description} noindex={noindex}>
   <div class="columns">
-    <Sidebar />
-    <main class="page" id="content">
+    <Sidebar isPageTitle={!heading} />
+    <main class="page" id="content" tabindex="-1">
       <div class="page__inner">
         {heading && <h1 class="page__title">{heading}</h1>}
         <div class="page__body"><slot /></div>

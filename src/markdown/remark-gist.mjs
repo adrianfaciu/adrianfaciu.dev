@@ -19,7 +19,8 @@ export default function remarkGist({ username }) {
         }
         const { div } = await response.json();
         node.type = 'html';
-        node.value = div.trim();
+        // The ids come from file names, which can repeat between gists
+        node.value = div.trim().replaceAll(' id="', ` id="gist-${id}-`);
       })
     );
   };

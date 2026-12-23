@@ -3,6 +3,7 @@ import { unified } from '@astrojs/markdown-remark';
 import pxtorem from 'postcss-pxtorem';
 import remarkGist from './src/markdown/remark-gist.mjs';
 import rehypeAnchors from './src/markdown/rehype-anchors.mjs';
+import rehypeFocusableCode from './src/markdown/rehype-focusable-code.mjs';
 import rehypeInlineCode from './src/markdown/rehype-inline-code.mjs';
 
 export default defineConfig({
@@ -14,7 +15,7 @@ export default defineConfig({
     syntaxHighlight: 'prism',
     processor: unified({
       remarkPlugins: [[remarkGist, { username: 'adrianfaciu' }]],
-      rehypePlugins: [rehypeAnchors, rehypeInlineCode],
+      rehypePlugins: [rehypeAnchors, rehypeInlineCode, rehypeFocusableCode],
     }),
   },
   vite: {

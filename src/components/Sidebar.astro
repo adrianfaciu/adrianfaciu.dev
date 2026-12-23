@@ -5,13 +5,20 @@ import { menu, site } from '../config';
 import { contacts } from '../contacts';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 
+interface Props {
+  /** Makes the author's name the <h1>, for pages without a title of their own */
+  isPageTitle: boolean;
+}
+
+const { isPageTitle } = Astro.props;
 const { pathname } = Astro.url;
-const Name = pathname === '/' ? 'h1' : 'h2';
+const Name = isPageTitle ? 'h1' : 'p';
 ---
 
-<div class="sidebar">
+<header class="sidebar">
   <div class="sidebar__inner">
-    <a href="/">
+    {/* Same link as the name below, so only that one is announced */}
+    <a href="/" tabindex="-1" aria-hidden="true">
       <Image
         class="author__photo"
         src={photo}
@@ -20,7 +27,7 @@ const Name = pathname === '/' ? 'h1' : 'h2';
         densities={[1, 2, 3]}
         loading="eager"
         decoding="sync"
-        alt={site.author}
+        alt=""
       />
     </a>
     <Name class="author__title">
@@ -31,7 +38,7 @@ const Name = pathname === '/' ? 'h1' : 'h2';
       Building agentic workflows. Learning something new each day.
     </p>
 
-    <nav class="menu">
+    <nav class="menu" aria-label="Main">
       <ul class="menu__list">
         {
           menu.map(({ label, path }) => (
@@ -58,9 +65,9 @@ const Name = pathname === '/' ? 'h1' : 'h2';
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={name}
+              aria-label={`${name} (opens in a new tab)`}
             >
-              <svg class="contacts__icon" viewBox={viewBox}>
+              <svg class="contacts__icon" viewBox={viewBox} aria-hidden="true">
                 <path d={path} />
               </svg>
             </a>
@@ -71,7 +78,7 @@ const Name = pathname === '/' ? 'h1' : 'h2';
 
     <ThemeSwitcher />
   </div>
-</div>
+</header>
 
 <style lang="scss">
   @use '../styles' as *;
@@ -105,6 +112,10 @@ const Name = pathname === '/' ? 'h1' : 'h2';
       color: var(--color-text-muted);
       line-height: $leading;
       margin-bottom: $leading;
+
+      a {
+        text-decoration: underline;
+      }
     }
   }
 

@@ -20,7 +20,7 @@ Previous knowledge of [TypeScript](https://www.typescriptlang.org/) is required 
 So grab your favorite hot beverage and get ready for a post that goes towards the 'heavy to read' end of the spectrum.
 Experimenting with the code as we go along is encouraged, for example in the [TypeScript playground](https://www.typescriptlang.org/play). There is also a link with the solution at the end.
 
-# The problem
+## The problem
 
 Let’s assume we have an existing code base, with a general function that reads data from an API. We can pass it the property names that we want to read for that specific object type, and the URL. Might look something like this:
 
@@ -50,7 +50,7 @@ Another possible use case is if you have different clients (web, mobile) that us
 
 Going back to our function, we can think about this as being used inside an existing code base. Our task at hand would be to create a proper typed version of `fetchData`, so that it will be easier to use and make our code better.
 
-# Return type
+## Return type
 
 This should be straight forward. We want to get a specific type back, so we make the function generic, and specify ourselves what the return type is:
 
@@ -76,7 +76,7 @@ function fetchCars(properties: string) {
 
 This takes care of the basics, now let's see about that `properties` type.
 
-# One property
+## One property
 
 It would be nice to be able to specify only existing properties of a `Car` when we call this! In that way, we’re sure our function is typed.
 
@@ -117,7 +117,7 @@ fetchData('id, name', '/api/cars/');
 
 But before we are going to look at how to implement support for multiple properties, we need to get ourselves conformable with some (new) TypeScript features.
 
-# Template literal and recursive conditional types
+## Template literal and recursive conditional types
 
 A possible solution to our problem is the use of [template literal types](https://devblogs.microsoft.com/typescript/announcing-typescript-4-1/#template-literal-types) and [recursive conditional types](https://devblogs.microsoft.com/typescript/announcing-typescript-4-1/#recursive-conditional-types), introduced in TypeScript 4.1. You can see the release notes for full details, but I'll try to show some examples so we can better understand them.
 
@@ -227,7 +227,7 @@ These examples are pretty similar to those from the release notes. Added them he
 
 And now we know everything we need to continue.
 
-# Multiple properties
+## Multiple properties
 
 Back to our problem. We have the `Car` type, we used the `keyof` on it, which works, but only with one property at a time, and we would like to expand this to work for all/any combination of them.
 
@@ -314,7 +314,7 @@ KeysOf<Car, "id" | "name">
 
 Or just maybe this way of solving it might have been the easiest for me 😅.
 
-# Complex (nested) objects
+## Complex (nested) objects
 
 We can further improve on our type. So far we had a simple car, with properties that have primitive values. But in real life, we might have some more complex types. Maybe the car also has an engine:
 
@@ -377,7 +377,7 @@ type CarProps = "id" | "name" | "price" | "engine(id)" | "engine(power)" |
 
 Yes, 68 more options, it indeed has all the possible combinations and we can use any of them to call our function.
 
-# Conclusion
+## Conclusion
 
 This was an interesting experiment, and it allowed me to play around with template literals and recursive conditional types. They are quite powerful and can provide useful types for our code. This post is a first in a series of "learning in public" style of articles. More will follow :)
 
