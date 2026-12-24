@@ -22,7 +22,7 @@ This post will show an approach on how to test [ngrx effects](https://github.com
 
 Testing reducers is pretty straight forward since they are pure functions and should not be that complex. The interesting part comes when we want to test the effects that we’ve built.
 
-There is some [documentation ](https://github.com/ReactiveX/rxjs/blob/master/doc/writing-marble-tests.md)and [some samples](https://github.com/ngrx/platform/tree/master/example-app/app/books/effects) on how to test them, but the samples don’t have that much information provided and they are using the [TestBed](https://angular.io/api/core/testing/TestBed) provided by Angular. I liked better the approach that [Victor Savkin](https://github.com/vsavkin) took in his [repo on how to test effects](https://github.com/vsavkin/testing_ngrx_effects). We instantiate everything ourselves, there is no TestBed, no subscribe calls and generally the tests look and feel more clean.
+There is some [documentation ](https://github.com/ReactiveX/rxjs/blob/5.x/doc/writing-marble-tests.md)and [some samples](https://github.com/ngrx/platform/tree/v4.0.5/example-app/app/books/effects) on how to test them, but the samples don’t have that much information provided and they are using the [TestBed](https://angular.io/api/core/testing/TestBed) provided by Angular. I liked better the approach that [Victor Savkin](https://github.com/vsavkin) took in his [repo on how to test effects](https://github.com/vsavkin/testing_ngrx_effects). We instantiate everything ourselves, there is no TestBed, no subscribe calls and generally the tests look and feel more clean.
 
 As a bonus this approach works with both old (2.x) and new (4.x) version of ngrx so you can easily have the tests up and running and then migrate with confidence, and without having to rewrite the tests afterwards.
 
@@ -124,7 +124,7 @@ Basically we just return the stream itself without anything applied to it, and t
 
 `gist:61045a4e89e960974b2a84e39bb8dff3`
 
-A second approach is to use the Scheduler that is provided by the jasmine marbles library. If you look in the ngrx repository at [the sample app](https://github.com/ngrx/platform/blob/master/example-app/app/books/effects/book.ts) you can see that an optional injected scheduler is used inside the effects class. If it’s provided it’s used, if not, the default one from rxjs is used.
+A second approach is to use the Scheduler that is provided by the jasmine marbles library. If you look in the ngrx repository at [the sample app](https://github.com/ngrx/platform/blob/v4.0.5/example-app/app/books/effects/book.ts) you can see that an optional injected scheduler is used inside the effects class. If it’s provided it’s used, if not, the default one from rxjs is used.
 
 While this approach works just fine, it makes you add some code in all the effect classes that is not used for anything else beside testing. Another thing is that you’ll have to instantiate the effect using the TestBed provided by Angular to make sure that everything is in place.
 

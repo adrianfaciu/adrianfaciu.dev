@@ -28,13 +28,13 @@ Second you need to install the NativeScript CLI:
 
     npm install -g nativescript
 
-Since it will build native Android or iOS apps you also need to setup the platform for each of them, things like Android SDK, Xcode, etc. I suggest you manually set them up, or you can go to the [quick setup part in the NativeScript docs](http://docs.nativescript.org/start/quick-setup) which have some ready made scripts that should do everything.
+Since it will build native Android or iOS apps you also need to setup the platform for each of them, things like Android SDK, Xcode, etc. I suggest you manually set them up, or you can go to the [quick setup part in the NativeScript docs](https://web.archive.org/web/20191105162241/https://docs.nativescript.org/start/quick-setup) which have some ready made scripts that should do everything.
 
 Finally you can check that everything works using the NativeScript CLI doctor:
 
     tns doctor
 
-If you run into trouble or want more information about the setup, the [official docs](http://docs.nativescript.org/start/quick-setup) are quite helpful.
+If you run into trouble or want more information about the setup, the [official docs](https://web.archive.org/web/20191105162241/https://docs.nativescript.org/start/quick-setup) are quite helpful.
 
 ## New application
 
@@ -74,7 +74,7 @@ Then create a class and add the component decorator:
 
 Beside the boilerplate code, there is one method that will eventually update the light bulb color, a method to connect to the light bulb, a set of properties that will be used to bind the color model (red, green, blue, warm white) and some minimum and maximum values for a color. I’ll create the template for this model shortly.
 
-NativeScript uses Angular, but it doesn’t work with a browser, so you won’t be able to use elements like *div* or *h1*. Instead NativeScript provides us a [custom made collection of elements](http://docs.nativescript.org/ui/components) that one can use, and each of these elements will be translated into a native Android or iOS UI component.
+NativeScript uses Angular, but it doesn’t work with a browser, so you won’t be able to use elements like *div* or *h1*. Instead NativeScript provides us a [custom made collection of elements](https://web.archive.org/web/20190719060339/https://docs.nativescript.org/ui/components) that one can use, and each of these elements will be translated into a native Android or iOS UI component.
 
 Adding some basic controls for a simple UI, that can be used to control the color of the light bulb, is all that’s needed.
 
@@ -90,7 +90,7 @@ With some basic styling (can be grabbed [from GitHub](https://github.com/adrianf
 
 ## Interacting with the light bulb
 
-Even though NativeScript offers the option to [access all native APIs directly](http://docs.nativescript.org/angular/tutorial/ng-chapter-6) from TypeScript, which is pretty neat, I’ll use a ready made plugin that will interact with bluetooth connectivity.
+Even though NativeScript offers the option to [access all native APIs directly](https://web.archive.org/web/20171014104117/http://docs.nativescript.org/angular/tutorial/ng-chapter-6) from TypeScript, which is pretty neat, I’ll use a ready made plugin that will interact with bluetooth connectivity.
 
 NativeScript-Bluetooth can be found on [GitHub](https://github.com/EddyVerbruggen/nativescript-bluetooth) and you can add it to the project using the CLI:
 

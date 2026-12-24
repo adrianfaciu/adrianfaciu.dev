@@ -127,7 +127,7 @@ talks:
     venue: 'Adventures in Angular podcast'
     podcast: true
     links:
-      Listen: 'https://topenddevs.com/podcasts/adventures-in-angular/episodes/aia-214-ngrx-tips-tricks-with-adrian-faciu#player1?catid=0&trackid=0'
+      Listen: 'https://podcasts.apple.com/us/podcast/aia-214-ngrx-tips-tricks-with-adrian-f%C3%A2ciu/id907361052?i=1000423294482'
   - title: 'Barrel files: to use or not to use'
     venue: 'tim.js meetup'
     year: 2018

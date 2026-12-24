@@ -17,7 +17,7 @@ First of all, what are these **barrel files**? Using ES2015 modules, we have fil
 
 You can understand better what they are and how they are used by looking at [this short example](https://basarat.gitbook.io/typescript/main-1/barrel) from the aswesome _TypeScript deep dive_ book.
 
-Barrel files are named _index,_ as convention, because most module loaders will look for this by default when [resolving absolute paths](https://webpack.github.io/docs/resolving.html) and this will allow us to omit the filename from the path and just point to a folder. Assuming we have a barrel file in a services folder we’ll import things like:
+Barrel files are named _index,_ as convention, because most module loaders will look for this by default when [resolving absolute paths](https://webpack.js.org/concepts/module-resolution/) and this will allow us to omit the filename from the path and just point to a folder. Assuming we have a barrel file in a services folder we’ll import things like:
 
     import { LoggerService, UserService } from 'app/core/services'
 
