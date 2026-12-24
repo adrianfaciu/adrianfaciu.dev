@@ -14,7 +14,7 @@ description: 'See how to create a fake REST API using JSON Server. TypeScript wi
 
 Whenever you start working on a new project, you might need to consume an API. But that API might not be written yet, or you don’t want to hit the real thing while developing the app.
 
-In this post we’re going to have a look at using [JSON Server](https://github.com/typicode/json-server) and [faker.js](https://github.com/Marak/Faker.js#readme) to create a fake REST API. You can use it for local development, testing or any other related tasks.
+In this post we’re going to have a look at using [JSON Server](https://github.com/typicode/json-server) and [faker.js](https://github.com/faker-js/faker) to create a fake REST API. You can use it for local development, testing or any other related tasks.
 
 Basic knowledge of [TypeScript](https://www.typescriptlang.org/) and [npm](https://www.npmjs.com/) is required to follow along.
 Out of habit and personal preference, I’ll use [yarn](https://yarnpkg.com/) instead of npm for all the examples.
@@ -165,7 +165,7 @@ Since we have all the fake data inside a folder within TypeScript files, we can 
 
 When creating fake test data, we can write it manually or do a request to a real API and get some data back. But we might want to use some random fake data to test our application. For this, we’re going to use faker.js.
 
-Faker.js is a library for generating random data and has a lot of helpful methods for generating addresses, finance information, names, and many other things. Check the [documentation](https://github.com/Marak/Faker.js) to find out more.
+Faker.js is a library for generating random data and has a lot of helpful methods for generating addresses, finance information, names, and many other things. Check the [documentation](https://fakerjs.dev/) to find out more.
 
 We start by installing faker.js along with types:
 

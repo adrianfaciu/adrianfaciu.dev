@@ -48,7 +48,7 @@ After we have all this, we can create the state as we did before:
 
 ## RxJs and lettable operators
 
-From RxJs 5.5 we have lettable operators, which means we import them as standalone functions and need the pipe method in order to use. You can read more about this in the [official documentation](https://github.com/ReactiveX/rxjs/blob/master/doc/lettable-operators.md).
+From RxJs 5.5 we have lettable operators, which means we import them as standalone functions and need the pipe method in order to use. You can read more about this in the [official documentation](https://github.com/ReactiveX/rxjs/blob/5.x/doc/lettable-operators.md).
 
 Since they are functions, and no longer patch the Observable prototype when imported, it means we also cannot do this anymore in order to specify a scheduler, so we need to find an alternative.
 
@@ -70,7 +70,7 @@ By running this in a _before_ block, we’ll make sure that our tests will still
 
 ### Passing scheduler in constructor
 
-A similar approach to how the tests are done inside the [sample app](https://github.com/ngrx/platform/tree/master/example-app) from NgRx repository is to add a scheduler to the effect constructor. Either mark it with the [optional](https://angular.io/api/core/Optional) decorator and if we don’t get anything we initialize it to the async scheduler or we can use a default value for it:
+A similar approach to how the tests are done inside the [sample app](https://github.com/ngrx/platform/tree/v4.1.1/example-app) from NgRx repository is to add a scheduler to the effect constructor. Either mark it with the [optional](https://angular.io/api/core/Optional) decorator and if we don’t get anything we initialize it to the async scheduler or we can use a default value for it:
 
     export class AppTimeEffect {
          constructor(private actions$: Actions,
