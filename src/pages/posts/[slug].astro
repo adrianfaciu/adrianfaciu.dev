@@ -8,6 +8,7 @@ import ShareTo from '../../components/ShareTo.astro';
 import ThemeSwitcher from '../../components/ThemeSwitcher.astro';
 import { site } from '../../config';
 import { formatDay, getPublishedPosts, readingTime } from '../../lib/posts';
+import { cardUrl } from '../../lib/social-card';
 
 export async function getStaticPaths() {
   const published = await getPublishedPosts();
@@ -31,6 +32,7 @@ const { title, date, description, slug, draft, outdated, canonical, tags } =
 const { Content } = await render(post);
 const html = post.rendered?.html ?? '';
 const url = site.url + slug;
+const socialCard = slug.split('/')[2];
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -39,7 +41,7 @@ const structuredData = {
   datePublished: date.toISOString(),
   url,
   mainEntityOfPage: canonical ?? url,
-  image: site.url + site.photo,
+  image: cardUrl(socialCard),
   keywords: tags,
   author: { '@type': 'Person', name: site.author, url: site.url },
 };
@@ -49,6 +51,7 @@ const structuredData = {
   title={`${title} - ${site.title}`}
   description={description}
   socialTitle={title}
+  socialCard={socialCard}
   type="article"
   canonical={canonical}
   noindex={draft}
