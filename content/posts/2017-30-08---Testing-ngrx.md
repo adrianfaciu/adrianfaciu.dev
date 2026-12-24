@@ -12,7 +12,7 @@ tags:
 description: "My approach in testing NgRx effects. Some of the things that worked and some that did not."
 ---
 
-**Update:** Since I’ve wrote this, both NgRx and RxJs released some new versions that require some small changes in how we can write the tests. You can see all those in [this follow up](https://medium.com/@adrianfaciu/update-on-testing-ngrx-effects-cf32a80d3601).
+**Update:** Since I’ve wrote this, both NgRx and RxJs released some new versions that require some small changes in how we can write the tests. You can see all those in [this follow up](/posts/update-testing-ngrx/).
 
 If you decide to use a _state management_ library in your [Angular](https://angular.io/) application (and for most of them you should :) ) a good choice is one of the [Redux](http://redux.js.org/) inspired libraries. You’ll most likely have actions, reducers and pretty soon something to handle all the side effects. In case of [ngrx](https://github.com/ngrx/platform), these side effects are handled with the help of the ngrx/effects module.
 
