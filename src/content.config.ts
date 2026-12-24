@@ -21,10 +21,26 @@ const posts = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ base: './content/pages', pattern: '*.md' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().optional(),
+      // Listed below the text of the page, newest first
+      talks: z
+        .array(
+          z.object({
+            title: z.string(),
+            venue: z.string(),
+            year: z.number().int().optional(),
+            podcast: z.boolean().default(false),
+            // First slide; an icon is shown without it
+            cover: image().optional(),
+            // Label and URL, like `Slides: https://…`
+            links: z.record(z.string(), z.url()).default({}),
+          })
+        )
+        .optional(),
+    }),
 });
 
 export const collections = { posts, pages };
