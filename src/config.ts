@@ -6,8 +6,8 @@ export const site = {
     'Blog of Adrian Fâciu, principal engineer, about front-end development, agentic workflows and technical leadership.',
   feedTitle: "Adrian Faciu's Blog RSS Feed",
   author: 'Adrian Fâciu',
-  /** Social preview image; the sidebar uses the optimized src/assets copy */
-  photo: '/myself.jpg',
+  /** Shown on the social preview image of pages that aren't posts */
+  tagline: 'Front-end development, agentic workflows & technical leadership',
   postsPerPage: 30,
 };
 

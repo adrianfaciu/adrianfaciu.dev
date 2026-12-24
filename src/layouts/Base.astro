@@ -3,12 +3,15 @@ import 'modern-normalize/modern-normalize.css';
 import 'prismjs/themes/prism-solarizedlight.css';
 import '../styles/global.scss';
 import { site } from '../config';
+import { cardSize, cardUrl, defaultCard } from '../lib/social-card';
 
 interface Props {
   title: string;
   description?: string;
   /** Title for social previews, when it differs from the browser tab */
   socialTitle?: string;
+  /** Name of the social preview image, see pages/social */
+  socialCard?: string;
   type?: 'website' | 'article';
   /** Set when the original was published on another site */
   canonical?: string;
@@ -19,6 +22,7 @@ const {
   title,
   description = site.description,
   socialTitle = title,
+  socialCard = defaultCard,
   type = 'website',
   canonical,
   noindex = false,
@@ -45,8 +49,14 @@ const url = site.url + Astro.url.pathname;
     <meta property="og:url" content={url} />
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={site.url + site.photo} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={cardUrl(socialCard)} />
+    <meta property="og:image:width" content={String(cardSize.width)} />
+    <meta property="og:image:height" content={String(cardSize.height)} />
+    <meta
+      property="og:image:alt"
+      content={socialCard === defaultCard ? site.tagline : socialTitle}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#F7A046" />
     {/* Runs before the first paint, so a picked theme doesn't flash. See lib/theme.ts */}
