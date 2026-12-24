@@ -126,6 +126,26 @@ ul {
   }
 }
 
+// List on the talks page: title, with the venue below it
+.talks {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    padding: 0;
+    margin-bottom: 16px;
+    line-height: 24px;
+  }
+
+  small {
+    display: block;
+    font-size: $font-size-small;
+    color: var(--color-text-muted);
+  }
+}
+
 p {
   line-height: $leading;
   margin-bottom: $leading;
