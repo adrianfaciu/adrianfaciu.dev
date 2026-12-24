@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  talks: NonNullable<CollectionEntry<'pages'>['data']['talks']>;
+}
+
+const { talks } = Astro.props;
+
+const icons = {
+  microphone:
+    'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4',
+  screen: 'M3 4h18v12H3zM12 16v5M8 21h8',
+};
+---
+
+{/* Safari drops the list semantics of lists without markers */}
+<ul class="talks" role="list">
+  {
+    talks.map(({ title, venue, year, podcast, cover, links }) => (
+      <li class="talk">
+        {/* The cover only repeats the title, so it has no alt text */}
+        <div class="talk__cover">
+          {cover ? (
+            <Image
+              class="talk__image"
+              src={cover}
+              width={112}
+              height={84}
+              fit="cover"
+              densities={[1, 2, 3]}
+              alt=""
+            />
+          ) : (
+            <svg class="talk__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={podcast ? icons.microphone : icons.screen} />
+            </svg>
+          )}
+        </div>
+        <div class="talk__details">
+          <strong class="talk__title">{title}</strong>
+          <div class="talk__venue">
+            {year ? `${venue} · ${year}` : venue}
+          </div>
+          <div class="talk__links">
+            {Object.entries(links).map(([label, url]) => (
+              <a class="talk__link" href={url}>
+                {label}
+                <span class="visually-hidden">
+                  : {title}, {venue}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  .talks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .talk {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+    margin-bottom: 22px;
+
+    &__cover {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-sizing: border-box;
+      width: 112px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--color-image-dim);
+      }
+    }
+
+    &__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &__icon {
+      width: 28px;
+      fill: none;
+      stroke: var(--color-text-muted);
+      stroke-width: 1.5;
+    }
+
+    &__details {
+      min-width: 0;
+    }
+
+    &__title {
+      display: block;
+      line-height: 23px;
+    }
+
+    &__venue {
+      font-size: $font-size-small;
+      color: var(--color-text-muted);
+    }
+
+    &__links {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 14px;
+      font-size: $font-size-small;
+    }
+
+    &__link {
+      position: relative;
+      text-decoration: underline;
+    }
+  }
+</style>

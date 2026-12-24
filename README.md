@@ -18,6 +18,7 @@ Netlify deploys master to [adrianfaciu.dev](https://adrianfaciu.dev/) and the ne
 - `` `gist:<id>` `` embeds a GitHub gist. It is fetched at build time.
 - `outdated: true` shows a notice that the post may be out of date.
 - Images go in `public/posts` as WebP, referenced as `/posts/name.webp`.
+- Talks are listed in the frontmatter of `content/pages/talks.md`. The optional `cover` is the first slide, saved in `src/assets/talks`.
 
 ## Theming
 

@@ -13,6 +13,9 @@
   --color-border: light-dark(#e0e0e0, #3a4654);
   --color-notice-bg: light-dark(#fef6ec, #2d2a26);
 
+  // Laid over images with a white background, too bright on the dark theme
+  --color-image-dim: light-dark(transparent, rgb(22 30 39 / 15%));
+
   // Text
   --color-text: light-dark(#222, #e4e8ed);
   --color-text-muted: light-dark(#757575, #a3aebb);

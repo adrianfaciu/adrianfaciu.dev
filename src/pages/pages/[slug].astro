@@ -1,6 +1,7 @@
 ---
 // Keep the layout first: styles are bundled in import order
 import WithSidebar from '../../layouts/WithSidebar.astro';
+import TalkList from '../../components/TalkList.astro';
 import { getCollection, render } from 'astro:content';
 import { site } from '../../config';
 
@@ -10,7 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
-const { title, description } = page.data;
+const { title, description, talks } = page.data;
 const { Content } = await render(page);
 ---
 
@@ -20,6 +21,7 @@ const { Content } = await render(page);
   heading={title}
 >
   <div class="text"><Content /></div>
+  {talks && <TalkList talks={talks} />}
 </WithSidebar>
 
 <style>
