@@ -1,0 +1,63 @@
+content:
+  - name: pages
+    label: Pages
+    type: collection
+    path: content/pages
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: talks
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: venue
+            type: string
+          - name: year
+            type: number
+          - name: cover
+            type: image
+          - name: links
+            type: object
+            fields:
+              - name: Slides
+                type: string
+              - name: Video
+                type: string
+              - name: Listen
+                type: string
+          - name: podcast
+            type: boolean
+      - name: body
+        type: rich-text
+  - name: posts
+    label: Posts
+    type: collection
+    path: content/posts
+    filename: "{year}-{month}-{day}---{primary}.md"
+    fields:
+      - name: title
+        type: string
+      - name: date
+        type: date
+        options:
+          time: true
+          timezone: UTC
+      - name: draft
+        type: boolean
+      - name: outdated
+        type: boolean
+      - name: slug
+        type: string
+      - name: category
+        type: string
+      - name: tags
+        type: string
+        list: true
+      - name: description
+        type: text
+      - name: body
+        type: rich-text
