@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/myself.jpg';
 import { menu, site } from '../config';
 import { contacts } from '../contacts';
 import ThemeSwitcher from './ThemeSwitcher.astro';
@@ -10,11 +12,14 @@ const Name = pathname === '/' ? 'h1' : 'h2';
 <div class="sidebar">
   <div class="sidebar__inner">
     <a href="/">
-      <img
+      <Image
         class="author__photo"
-        src={site.photo}
-        width="75"
-        height="75"
+        src={photo}
+        width={75}
+        height={75}
+        densities={[1, 2, 3]}
+        loading="eager"
+        decoding="sync"
         alt={site.author}
       />
     </a>

@@ -4,7 +4,6 @@ export const site = {
   subtitle: 'My personal website',
   feedTitle: "Adrian Faciu's Blog RSS Feed",
   author: 'Adrian Fâciu',
-  photo: '/myself.jpg',
   postsPerPage: 30,
 };
 
