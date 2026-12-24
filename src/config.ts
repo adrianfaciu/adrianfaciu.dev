@@ -1,7 +1,7 @@
 export const site = {
   url: 'https://adrianfaciu.dev',
   title: 'adrianfaciu.dev',
-  homeTitle: 'Adrian Fâciu - Front-end development & technical leadership',
+  homeTitle: 'Adrian Fâciu - Front-end development, agentic workflows & technical leadership',
   description:
     'Blog of Adrian Fâciu, principal engineer, about front-end development, agentic workflows and technical leadership.',
   feedTitle: "Adrian Faciu's Blog RSS Feed",
