@@ -4,6 +4,8 @@ export const site = {
   subtitle: 'My personal website',
   feedTitle: "Adrian Faciu's Blog RSS Feed",
   author: 'Adrian Fâciu',
+  /** Social preview image; the sidebar uses the optimized src/assets copy */
+  photo: '/myself.jpg',
   postsPerPage: 30,
 };
 
