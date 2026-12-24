@@ -1,45 +1,195 @@
 ---
+import { contacts } from '../contacts';
+
 interface Props {
   text: string;
   url: string;
 }
 
 const { text, url } = Astro.props;
-const linkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-const bluesky = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${text} ${url}`)}`;
+const linkedIn = contacts.find(({ name }) => name === 'LinkedIn')!;
+const bluesky = contacts.find(({ name }) => name === 'Bluesky')!;
+// The profile URL ends with the handle, which Bluesky turns into a mention
+const handle = bluesky.href.split('/').pop();
+const blueskyText = `${text} by @${handle}\n\n${url}`;
+
+const links = [
+  {
+    ...linkedIn,
+    // Only accepts a URL, the rest comes from the meta tags of the page
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+  },
+  {
+    ...bluesky,
+    // Zoomed out, as this icon is bigger than the others
+    viewBox: '-13 -14.75 58 58',
+    href: `https://bsky.app/intent/compose?text=${encodeURIComponent(blueskyText)}`,
+  },
+];
 ---
 
-<div class="share">
-  <p>Share this blog post on</p>
-  <a
-    href={linkedIn}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Share on LinkedIn (opens in a new tab)">LinkedIn</a
-  >
-  <p>or</p>
-  <a
-    href={bluesky}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Share on Bluesky (opens in a new tab)">Bluesky</a
-  >
-</div>
+<section
+  class="share"
+  id="share"
+  aria-labelledby="share-title"
+  data-title={text}
+  data-url={url}
+>
+  <h2 class="share__title" id="share-title">Share this post</h2>
+  <ul class="share__list">
+    {
+      links.map(({ name, href, viewBox, path }) => (
+        <li class="share__item">
+          <a
+            class="share__button"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="share__icon" viewBox={viewBox} aria-hidden="true">
+              <path d={path} />
+            </svg>
+            {name}
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+      ))
+    }
+    {/* The buttons need JavaScript, which shows the ones that are supported */}
+    <li class="share__item" hidden>
+      <button class="share__button" id="share-copy" type="button">
+        <svg
+          class="share__icon share__icon--outline"
+          viewBox="-10 -10 44 44"
+          aria-hidden="true"
+        >
+          <path
+            d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L11.8 5.2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"
+          ></path>
+        </svg>
+        <span class="share__copy-label">Copy link</span>
+      </button>
+    </li>
+    <li class="share__item" hidden>
+      <button class="share__button" id="share-native" type="button">
+        <svg
+          class="share__icon share__icon--outline"
+          viewBox="-10 -10 44 44"
+          aria-hidden="true"
+        >
+          <path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"></path>
+        </svg>
+        More
+        <span class="visually-hidden">sharing options</span>
+      </button>
+    </li>
+  </ul>
+  <span class="visually-hidden" id="share-status" role="status"></span>
+</section>
 
-<style>
+<script>
+  const { title, url } = document.getElementById('share')!.dataset;
+  const copy = document.getElementById('share-copy')!;
+  const native = document.getElementById('share-native')!;
+
+  // Missing on insecure origins, like the dev server opened from a phone
+  if (navigator.clipboard) {
+    const label = copy.querySelector('.share__copy-label')!;
+    const status = document.getElementById('share-status')!;
+    const initialLabel = label.textContent;
+    let timer: number | undefined;
+
+    copy.parentElement!.hidden = false;
+    copy.addEventListener('click', async () => {
+      let copied = true;
+      try {
+        await navigator.clipboard.writeText(url!);
+      } catch {
+        copied = false;
+      }
+
+      label.textContent = copied ? 'Copied' : 'Failed';
+      status.textContent = copied ? 'Link copied' : 'Could not copy the link';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = initialLabel;
+        status.textContent = '';
+      }, 2000);
+    });
+  }
+
+  if ('share' in navigator) {
+    native.parentElement!.hidden = false;
+    native.addEventListener('click', () => {
+      // Rejects when the reader closes the share sheet
+      navigator.share({ title, url }).catch(() => {});
+    });
+  }
+</script>
+
+<style lang="scss">
+  @use '../styles' as *;
+
   .share {
-    display: flex;
-    gap: 0.25rem;
-    align-items: center;
-    justify-content: center;
-    margin-top: 3rem;
+    margin: ($leading * 2) auto $leading;
+    padding: 0 15px;
+    text-align: center;
 
-    p {
-      margin: 0;
+    &__title {
+      margin: 0 0 ($leading * 0.5);
+      font-size: $font-size;
+      line-height: $leading;
     }
 
-    a {
-      text-decoration: underline;
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__item {
+      margin: 0;
+      padding: 0;
+    }
+
+    &__button {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 18px 0 8px;
+      color: var(--color-text);
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: 22px;
+      cursor: pointer;
+
+      &:is(:hover, :focus) {
+        color: var(--color-primary);
+      }
+    }
+
+    &__icon {
+      width: 36px;
+      height: 36px;
+      fill: currentColor;
+
+      &--outline {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
+
+    // Keeps the button from resizing when the text changes
+    &__copy-label {
+      min-width: 4.5em;
+      text-align: left;
     }
   }
 </style>
