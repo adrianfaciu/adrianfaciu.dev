@@ -134,6 +134,18 @@ talks:
     cover: '../../src/assets/talks/barrel-files.png'
     links:
       Slides: 'https://slides.com/adrianfaciu/barrel-files'
+  - title: 'NgRx Tips & Tricks'
+    venue: 'tim.js meetup'
+    year: 2018
+    cover: '../../src/assets/talks/ngrx-tips.png'
+    links:
+      Slides: 'https://slides.com/adrianfaciu/ngrx-tips'
+      Video: 'https://www.youtube.com/watch?v=UUGlTG0zRMU'
+  - title: 'A gentle introduction to Reactive Programming using RxJS'
+    venue: 'tim.js meetup'
+    year: 2017
+    links:
+      Video: 'https://www.youtube.com/watch?v=03Ym3z-V9WQ'
   - title: 'Angular state management (2 days)'
     venue: 'internal Visma workshop'
   - title: 'Angular Workshop (3 days)'
