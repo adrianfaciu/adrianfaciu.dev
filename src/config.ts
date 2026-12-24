@@ -15,5 +15,5 @@ export const menu = [
   { label: 'Blog', path: '/' },
   { label: 'Talks', path: '/pages/talks/' },
   { label: 'About', path: '/pages/about/' },
-  { label: 'Contact', path: '/pages/contacts/' },
+  { label: 'Contact', path: '/pages/contact/' },
 ];

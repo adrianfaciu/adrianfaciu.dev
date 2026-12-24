@@ -10,6 +10,11 @@
   to = "https://reederapp.net/2mR0-bSCTv2wfPi1hG5Hsw"
   status = 301
 
+[[redirects]]
+  from = "/pages/contacts"
+  to = "/pages/contact/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
