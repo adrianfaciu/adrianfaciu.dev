@@ -1,0 +1,218 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+/** With fewer sections than this, a post is easy enough to scan without it */
+const MIN_SECTIONS = 4;
+
+interface Section extends MarkdownHeading {
+  subsections: MarkdownHeading[];
+}
+
+const sections: Section[] = [];
+for (const heading of Astro.props.headings) {
+  if (heading.depth === 2) {
+    sections.push({ ...heading, subsections: [] });
+  } else if (heading.depth === 3) {
+    sections.at(-1)?.subsections.push(heading);
+  }
+}
+---
+
+{
+  sections.length >= MIN_SECTIONS &&
+    // Only one of these is displayed, depending on the room next to the text
+    ['inline', 'sidebar'].map((variant) => {
+      const isSidebar = variant === 'sidebar';
+      const Wrapper = isSidebar ? 'div' : 'details';
+      const Title = isSidebar ? 'p' : 'summary';
+
+      return (
+        <nav class={`toc toc--${variant}`} aria-label="On this page">
+          <Wrapper class="toc__content">
+            <Title class="toc__title">On this page</Title>
+            <ul class="toc__list">
+              {sections.map(({ slug, text, subsections }) => (
+                <li class="toc__section">
+                  <a class="toc__link" href={`#${slug}`}>
+                    {text}
+                  </a>
+                  {subsections.length > 0 && (
+                    <ul class="toc__list toc__list--nested">
+                      {subsections.map(({ slug, text }) => (
+                        <li>
+                          <a class="toc__link" href={`#${slug}`}>
+                            {text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Wrapper>
+        </nav>
+      );
+    })
+}
+
+<script>
+  // Marks the section being read in the sidebar
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('.toc--sidebar a'),
+  ];
+  const headings = links.map(
+    ({ hash }) => document.getElementById(decodeURIComponent(hash.slice(1)))!
+  );
+  /** In px, less than the distance between two headings in a row */
+  const TOP_LINE = 80;
+  let current: HTMLAnchorElement | undefined;
+
+  const update = () => {
+    // A section is being read once its heading is above this line. It is close
+    // to the top, so that following a link never marks the section after it. It
+    // moves to the bottom over the last screen, as the last headings can't be
+    // scrolled to the top.
+    const { innerHeight, scrollY } = window;
+    const remaining =
+      document.documentElement.scrollHeight - innerHeight - scrollY;
+    const line = Math.max(TOP_LINE, innerHeight - remaining);
+    const next =
+      links[
+        headings.findLastIndex(
+          (heading) => heading.getBoundingClientRect().top <= line
+        )
+      ];
+    if (next === current) return;
+
+    current?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'true');
+    current = next;
+  };
+
+  if (links.length > 0) {
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+</script>
+
+<style lang="scss">
+  @use '../styles' as *;
+
+  // Fits the text, the sidebar and the space around it. In em, unlike the other
+  // breakpoints, as the text and sidebar grow with the reader's font size.
+  $sidebar-breakpoint: 89em;
+
+  .toc {
+    font-size: $font-size-small;
+    line-height: 20px;
+
+    &__title {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    &__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & li {
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    &__link {
+      display: block;
+      padding: 5px 0 5px 14px;
+      border-left: 2px solid var(--color-border);
+      color: var(--color-text-muted);
+      overflow-wrap: anywhere;
+
+      &:is(:hover, :focus) {
+        color: var(--color-text);
+      }
+
+      &[aria-current] {
+        color: var(--color-primary);
+        border-left-color: var(--color-primary);
+      }
+
+      .toc__list--nested & {
+        padding-left: 28px;
+      }
+    }
+
+    &--inline {
+      max-width: $post-text-width;
+      margin: 0 auto $leading;
+
+      & .toc__content {
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+      }
+
+      & .toc__title {
+        padding: 12px 16px;
+        cursor: pointer;
+      }
+
+      & .toc__list:not(.toc__list--nested) {
+        padding: 0 16px 12px;
+      }
+    }
+
+    &--sidebar {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: $sidebar-breakpoint) {
+    .toc--inline {
+      display: none;
+    }
+
+    // As tall as the post, so that the content stays in view until its end
+    .toc--sidebar {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      width: 200px;
+      margin-left: 32px;
+
+      & .toc__content {
+        position: sticky;
+        top: 40px;
+        // Ends above the scroll to top button
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
+      }
+
+      & .toc__title {
+        margin-bottom: 10px;
+      }
+
+      // Only shows the subsections of the current section, to keep it short.
+      // Without JavaScript there is no current section, so it shows all of them.
+      @media (scripting: enabled) {
+        & .toc__section:not(:has([aria-current])) .toc__list--nested {
+          display: none;
+        }
+      }
+    }
+  }
+
+  @media print {
+    .toc {
+      display: none;
+    }
+  }
+</style>
