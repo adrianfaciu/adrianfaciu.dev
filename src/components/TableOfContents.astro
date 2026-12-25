@@ -25,7 +25,7 @@ for (const heading of Astro.props.headings) {
 {
   sections.length >= MIN_SECTIONS &&
     // Only one of these is displayed, depending on the room next to the text
-    ['inline', 'sidebar'].map((variant) => {
+    ['dropdown', 'sidebar'].map((variant) => {
       const isSidebar = variant === 'sidebar';
       const Wrapper = isSidebar ? 'div' : 'details';
       const Title = isSidebar ? 'p' : 'summary';
@@ -33,7 +33,14 @@ for (const heading of Astro.props.headings) {
       return (
         <nav class={`toc toc--${variant}`} aria-label="On this page">
           <Wrapper class="toc__content">
-            <Title class="toc__title">On this page</Title>
+            <Title class="toc__title">
+              On this page
+              {!isSidebar && (
+                <svg class="toc__chevron" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 6l5 5 5-5" />
+                </svg>
+              )}
+            </Title>
             <ul class="toc__list">
               {sections.map(({ slug, text, subsections }) => (
                 <li class="toc__section">
@@ -99,6 +106,30 @@ for (const heading of Astro.props.headings) {
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
   }
+
+  // Opens and closes without JavaScript, this only closes it in more cases
+  const dropdown = document.querySelector<HTMLDetailsElement>(
+    '.toc--dropdown details'
+  );
+  if (dropdown) {
+    const close = () => (dropdown.open = false);
+    const isOutside = (target: EventTarget | null) =>
+      target instanceof Node && !dropdown.contains(target);
+
+    document.addEventListener('click', ({ target }) => {
+      const isLink = target instanceof Element && target.closest('.toc__link');
+      if (isLink || isOutside(target)) close();
+    });
+    // It would cover the focused element when tabbing past the last link
+    dropdown.addEventListener('focusout', ({ relatedTarget }) => {
+      if (isOutside(relatedTarget)) close();
+    });
+    dropdown.addEventListener('keydown', ({ key }) => {
+      if (key !== 'Escape' || !dropdown.open) return;
+      close();
+      dropdown.querySelector('summary')!.focus();
+    });
+  }
 </script>
 
 <style lang="scss">
@@ -151,22 +182,88 @@ for (const heading of Astro.props.headings) {
       }
     }
 
-    &--inline {
-      max-width: $post-text-width;
-      margin: 0 auto $leading;
+    // A button with a list that opens over the text, so that the text stays put
+    &--dropdown {
+      margin-bottom: $leading;
 
       & .toc__content {
-        border: 1px solid var(--color-border);
-        border-radius: 8px;
+        position: relative;
+        z-index: 1;
       }
 
       & .toc__title {
-        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: max-content;
+        height: $button-height;
+        padding: 0 20px;
+        margin: 0 auto;
+        border: 1px solid var(--color-border);
+        border-radius: $button-border-radius;
+        font-size: $font-size;
+        font-weight: 400;
         cursor: pointer;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &:is(:hover, :focus) {
+          color: var(--color-primary);
+        }
       }
 
       & .toc__list:not(.toc__list--nested) {
-        padding: 0 16px 12px;
+        position: absolute;
+        left: 0;
+        right: 0;
+        box-sizing: border-box;
+        max-width: 420px;
+        max-height: 60vh;
+        overflow-y: auto;
+        margin: 8px auto 0;
+        padding: 8px;
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+      }
+
+      & .toc__link {
+        padding: 7px 14px;
+        border-left: 0;
+        font-size: $font-size;
+        line-height: 22px;
+        color: var(--color-text);
+
+        &:is(:hover, :focus) {
+          color: var(--color-primary);
+        }
+      }
+
+      & .toc__list--nested .toc__link {
+        padding-left: 32px;
+        font-size: $font-size-small;
+        color: var(--color-text-muted);
+
+        &:is(:hover, :focus) {
+          color: var(--color-primary);
+        }
+      }
+    }
+
+    &__chevron {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+
+      [open] > .toc__title > & {
+        transform: rotate(180deg);
       }
     }
 
@@ -176,7 +273,7 @@ for (const heading of Astro.props.headings) {
   }
 
   @media screen and (min-width: $sidebar-breakpoint) {
-    .toc--inline {
+    .toc--dropdown {
       display: none;
     }
 
