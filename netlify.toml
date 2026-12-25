@@ -15,6 +15,11 @@
   to = "/pages/contact/"
   status = 301
 
+[[redirects]]
+  from = "/ai"
+  to = "/pages/ai/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
