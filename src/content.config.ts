@@ -11,6 +11,8 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     // Shows a notice above the post
     outdated: z.boolean().default(false),
+    // Hides the note that the text is written by hand
+    aiWritten: z.boolean().default(false),
     slug: z.string().regex(/^\/posts\/[^/]+\/$/),
     category: z.string(),
     tags: z.array(z.string()),

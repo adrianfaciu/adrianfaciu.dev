@@ -14,3 +14,11 @@ In 2019 and 2023, I had the pleasure of being involved in organizing [Revo.js co
 Since the beginning of 2024 I also help organize the [tim.js local meetup](https://timjs.ro/).
 
 I have a variety of hobbies like hiking, running, playing board and video games, and taking photos. Every month, I discover a new one!
+
+## How I use AI
+
+I use AI more than enough, both at work and in my personal life. This blog is made with AI too.
+
+However, the posts are different: I write all of them by hand. AI does an editorial review, and sometimes I use it to generate images, but it does not generate or rewrite any text in the blog posts.
+
+In the age of cognitive surrender, I find it relevant to still do the writing myself. This also helps me refine and understand my thinking. So I do not see the point of just generating content with AI.

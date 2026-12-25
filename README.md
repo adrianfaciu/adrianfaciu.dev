@@ -17,6 +17,7 @@ Netlify deploys master to [adrianfaciu.dev](https://adrianfaciu.dev/) and the ne
 - `draft: true` keeps a post out of all lists and search engines, but it can still be opened by its URL.
 - `` `gist:<id>` `` embeds a GitHub gist. It is fetched at build time.
 - `outdated: true` shows a notice that the post may be out of date.
+- `aiWritten: true` hides the note below a post that says its text is written by hand.
 - Images go in `public/posts` as WebP, referenced as `/posts/name.webp`.
 - Talks are listed in the frontmatter of `content/pages/talks.md`. The optional `cover` is the first slide, saved in `src/assets/talks`.
 
