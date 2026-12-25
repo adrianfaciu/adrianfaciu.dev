@@ -134,6 +134,8 @@ for (const heading of Astro.props.headings) {
       border-left: 2px solid var(--color-border);
       color: var(--color-text-muted);
       overflow-wrap: anywhere;
+      // Inside the link, as the scrollable sidebar cuts off anything around it
+      outline-offset: -2px;
 
       &:is(:hover, :focus) {
         color: var(--color-text);
