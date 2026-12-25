@@ -120,9 +120,11 @@ for (const heading of Astro.props.headings) {
       const isLink = target instanceof Element && target.closest('.toc__link');
       if (isLink || isOutside(target)) close();
     });
-    // It would cover the focused element when tabbing past the last link
-    dropdown.addEventListener('focusout', ({ relatedTarget }) => {
-      if (isOutside(relatedTarget)) close();
+    // It would cover the focused element when tabbing past the last link. Not on
+    // focusout, as Safari moves the focus out when pressing the mouse on a link,
+    // which would close this before the click.
+    document.addEventListener('keyup', ({ key }) => {
+      if (key === 'Tab' && isOutside(document.activeElement)) close();
     });
     dropdown.addEventListener('keydown', ({ key }) => {
       if (key !== 'Escape' || !dropdown.open) return;
