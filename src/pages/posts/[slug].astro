@@ -28,8 +28,17 @@ export async function getStaticPaths() {
 }
 
 const { post, previous, next } = Astro.props;
-const { title, date, description, slug, draft, outdated, canonical, tags } =
-  post.data;
+const {
+  title,
+  date,
+  description,
+  slug,
+  draft,
+  outdated,
+  aiWritten,
+  canonical,
+  tags,
+} = post.data;
 const { Content, headings } = await render(post);
 const html = post.rendered?.html ?? '';
 const url = site.url + slug;
@@ -98,6 +107,14 @@ const structuredData = {
         <TableOfContents headings={headings} />
         <div class="content__body"><Content /></div>
       </div>
+      {
+        !aiWritten && (
+          <p class="content__authorship">
+            I write these posts by hand, AI doesn’t generate or rewrite the
+            text. <a href="/pages/about/#how-i-use-ai">How I use AI</a>
+          </p>
+        )
+      }
     </article>
 
     <ShareTo text={title} url={url} />
@@ -159,6 +176,17 @@ const structuredData = {
       padding: 12px 16px;
       border-left: 4px solid var(--color-secondary);
       background: var(--color-notice-bg);
+    }
+
+    &__authorship {
+      max-width: $post-text-width;
+      margin: 0 auto $leading;
+      font-style: italic;
+      color: var(--color-text-muted);
+
+      a {
+        text-decoration: underline;
+      }
     }
 
     // The sidebar of the table of contents is positioned next to this

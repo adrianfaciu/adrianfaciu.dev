@@ -50,6 +50,8 @@ content:
         type: boolean
       - name: outdated
         type: boolean
+      - name: aiWritten
+        type: boolean
       - name: slug
         type: string
       - name: category
